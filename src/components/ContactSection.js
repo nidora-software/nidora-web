@@ -20,12 +20,18 @@ function ContactForm({ db }) {
     e.preventDefault();
     if (captchaVerified) {
       try {
+
         await addDoc(collection(db, 'contactMessages'), {
+          to: "hi@nidora.dev",
+          message: {
+            subject: `Contact Us <${formData.name}>`,
+            text: formData.message,
+          },
           name: formData.name,
           email: formData.email,
-          message: formData.message,
           timestamp: new Date(),
         });
+
         alert('Message sent successfully!');
         setFormData({ name: '', email: '', message: '' });
         setCaptchaVerified(false);
