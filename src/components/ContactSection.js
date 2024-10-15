@@ -22,13 +22,15 @@ function ContactForm({ db }) {
       try {
 
         await addDoc(collection(db, 'contactMessages'), {
+          from: {
+            email: formData.email,
+            name: formData.name,
+          },
           to: "hi@nidora.dev",
           message: {
             subject: `Contact Us <${formData.name}>`,
             text: formData.message,
           },
-          name: formData.name,
-          email: formData.email,
           timestamp: new Date(),
         });
 
