@@ -1,20 +1,28 @@
-/* ContactSection.js */
 import React, { useState } from 'react';
+import ReCAPTCHA from 'react-google-recaptcha';
 
-function ContactSection() {
-
+function ContactForm() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [captchaVerified, setCaptchaVerified] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  const handleCaptchaChange = (value) => {
+    setCaptchaVerified(!!value);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Handle form submission logic here (e.g., send data to server)
-    console.log('Form submitted:', formData);
-    setFormData({ name: '', email: '', message: '' });
+    if (captchaVerified) {
+      // Handle form submission logic here (e.g., send data to server)
+      console.log('Form submitted:', formData);
+      setFormData({ name: '', email: '', message: '' });
+    } else {
+      alert('Please verify that you are not a robot.');
+    }
   };
 
   return (
@@ -33,10 +41,14 @@ function ContactSection() {
           <label htmlFor="message">Message</label>
           <textarea id="message" name="message" value={formData.message} onChange={handleChange} required></textarea>
         </div>
+        <ReCAPTCHA
+          sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
+          onChange={handleCaptchaChange}
+        />
         <button type="submit">Send Message</button>
       </form>
     </section>
   );
 }
 
-export default ContactSection;
+export default ContactForm;
