@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { collection, addDoc } from 'firebase/firestore';
 
 function ContactForm({ db }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [captchaVerified, setCaptchaVerified] = useState(false);
+  const recaptchaRef = useRef(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -27,6 +28,10 @@ function ContactForm({ db }) {
         });
         alert('Message sent successfully!');
         setFormData({ name: '', email: '', message: '' });
+        setCaptchaVerified(false);
+        if (recaptchaRef.current) {
+          recaptchaRef.current.reset();
+        }
       } catch (error) {
         console.error('Error sending message: ', error);
         alert('Failed to send message. Please try again later.');
@@ -53,6 +58,7 @@ function ContactForm({ db }) {
           <textarea id="message" name="message" value={formData.message} onChange={handleChange} required></textarea>
         </div>
         <ReCAPTCHA
+          ref={recaptchaRef}
           sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
           onChange={handleCaptchaChange}
         />

@@ -3,9 +3,10 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
-import Footer from './components/Footer';
 import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
 import { initializeApp } from 'firebase/app';
+import { getAuth, signInAnonymously } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 // Firebase configuration
@@ -21,9 +22,20 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getFirestore(app);
 
 function App() {
+  // Sign in anonymously when the app loads
+  React.useEffect(() => {
+    signInAnonymously(auth)
+      .then(() => {
+        console.log("User signed in anonymously");
+      })
+      .catch((error) => {
+        console.error("Authentication failed:", error);
+      });
+  }, []);
   return (
     <div className="App">
       <Navbar />
