@@ -1,10 +1,29 @@
-
+import React from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
 import Footer from './components/Footer';
 import ContactSection from './components/ContactSection';
+import { initializeApp } from 'firebase/app';
+import { getAnalytics } from "firebase/analytics";
+import { getFirestore } from 'firebase/firestore';
+
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCUv_XddKMRThA_8NZcowIrNp2c_s146oE",
+  authDomain: "nidora-web.firebaseapp.com",
+  projectId: "nidora-web",
+  storageBucket: "nidora-web.appspot.com",
+  messagingSenderId: "333137468007",
+  appId: "1:333137468007:web:95a29f22c95d15d4b812c2",
+  measurementId: "G-JKX9RDE3D6"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const db = getFirestore(app);
 
 function App() {
   return (
@@ -14,7 +33,7 @@ function App() {
         <HeroSection />
         <AboutSection />
         <ServicesSection />
-        <ContactSection />
+        <ContactSection db={db} />
       </div>
       <Footer />
     </div>

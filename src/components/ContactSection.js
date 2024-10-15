@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
+import { collection, addDoc } from 'firebase/firestore';
 
-function ContactForm() {
+function ContactForm({ db }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [captchaVerified, setCaptchaVerified] = useState(false);
 
@@ -14,12 +15,22 @@ function ContactForm() {
     setCaptchaVerified(!!value);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (captchaVerified) {
-      // Handle form submission logic here (e.g., send data to server)
-      console.log('Form submitted:', formData);
-      setFormData({ name: '', email: '', message: '' });
+      try {
+        await addDoc(collection(db, 'contactMessages'), {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          timestamp: new Date(),
+        });
+        alert('Message sent successfully!');
+        setFormData({ name: '', email: '', message: '' });
+      } catch (error) {
+        console.error('Error sending message: ', error);
+        alert('Failed to send message. Please try again later.');
+      }
     } else {
       alert('Please verify that you are not a robot.');
     }
@@ -49,6 +60,7 @@ function ContactForm() {
       </form>
     </section>
   );
+
 }
 
 export default ContactForm;
