@@ -55,12 +55,13 @@ function ContactForm({ db }) {
         </div>
         <div className="form-group">
           <label htmlFor="message">Message</label>
-          <textarea id="message" name="message" value={formData.message} onChange={handleChange} required></textarea>
+          <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={4} required></textarea>
         </div>
         <ReCAPTCHA
           ref={recaptchaRef}
           sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
           onChange={handleCaptchaChange}
+          className="g-recaptcha"
         />
         <button type="submit">Send Message</button>
       </form>

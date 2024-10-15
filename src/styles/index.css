@@ -141,6 +141,7 @@ body {
 /* ContactForm.css */
 
 .contact-form {
+  min-width: 480px;
   padding: 3rem;
 }
 
@@ -166,9 +167,26 @@ body {
   font-size: 1rem;
   border: 1px solid #ccc;
   border-radius: 4px;
+  resize: none;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+  border: 1px solid var(--primary-color);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 1px solid var(--primary-color);
+}
+
+.g-recaptcha {
+  margin: auto;
+  max-width: 305px;
 }
 
 button[type="submit"] {
+  margin-top: 1rem;
   padding: 0.75rem 1.5rem;
   font-size: 1rem;
   color: #fff;
