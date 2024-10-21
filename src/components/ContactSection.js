@@ -28,11 +28,11 @@ function ContactForm({ db }) {
             <body>
               <p>${formData.message}</p>
               <div>
-                <span><strong>Name:</strong> ${formData.name}</span>
+                <span><strong>Name: </strong>${formData.name}</span>
                 <br>
-                <span><strong>Email:</strong> ${formData.email}</span>
+                <span><strong>Email: </strong>${formData.email}</span>
                 <br>
-                <span><strong>Timestamp:</strong> ${ts}</span>
+                <span><strong>Timestamp: </strong>${ts}</span>
                 <br>
               </div>
             </body>
