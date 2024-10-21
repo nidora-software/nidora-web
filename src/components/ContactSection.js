@@ -25,7 +25,7 @@ function ContactForm({ db }) {
           from: formData.email,
           replyTo: formData.email,
           name: formData.name,
-          to: "hi@nidora.dev",
+          to: "eren@nidora.dev",
           message: {
             subject: `Contact Us <${formData.name}>`,
             text: formData.message,
