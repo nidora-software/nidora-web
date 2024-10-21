@@ -21,6 +21,24 @@ function ContactForm({ db }) {
     if (captchaVerified) {
       try {
 
+        const ts = new Date();
+
+        const emailBody = `
+          <html>
+            <body>
+              <p>${formData.message}</p>
+              <div>
+                <span><strong>Name:</strong> ${formData.name}</span>
+                <br>
+                <span><strong>Email:</strong> ${formData.email}</span>
+                <br>
+                <span><strong>Timestamp:</strong> ${ts}</span>
+                <br>
+              </div>
+            </body>
+          </html>
+        `;
+
         await addDoc(collection(db, 'contactMessages'), {
           from: formData.email,
           replyTo: formData.email,
@@ -28,9 +46,9 @@ function ContactForm({ db }) {
           to: "eren@nidora.dev",
           message: {
             subject: `Contact Us <${formData.name}>`,
-            text: formData.message,
+            text: emailBody,
           },
-          timestamp: new Date(),
+          timestamp: ts,
         });
 
         alert('Message sent successfully!');
