@@ -45,8 +45,8 @@ function ContactForm({ db }) {
           name: formData.name,
           to: "eren@nidora.dev",
           message: {
-            subject: `Contact Us <${formData.name}>`,
-            text: emailBody,
+            subject: `Contact Us <${formData.email}>`,
+            html: emailBody,
           },
           timestamp: ts,
         });
