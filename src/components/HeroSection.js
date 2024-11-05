@@ -1,10 +1,11 @@
 /* HeroSection.js */
 import React from 'react';
+import TypingAnimation from './TypingAnimation';
 
 function HeroSection() {
   return (
     <section id="home" className="hero">
-      <h1>Welcome to Nidora</h1>
+      <TypingAnimation text="nidora.dev" />
       <p>We provide the best solutions for your business needs.</p>
     </section>
   );

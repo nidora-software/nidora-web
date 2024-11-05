@@ -1,5 +1,6 @@
 import React from 'react';
 import Navbar from './components/Navbar';
+import Banner from './components/Banner';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
@@ -39,6 +40,7 @@ function App() {
   return (
     <div className="App">
       <Navbar />
+      <Banner />
       <div className="content">
         <HeroSection />
         <AboutSection />

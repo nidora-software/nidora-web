@@ -1,9 +1,10 @@
 /* index.css */
 
 :root {
-  --bg-color: #111;
-  --content-color: #f9f9f9;
-  --primary-color: #ff9100;
+  --bg-color: #202020;
+  --bg-content-color: #222;
+  --content-color: #f8f8f8;
+  --primary-color: #ff7b00;
   --content-min-width: 33vw;
 }
 
@@ -29,7 +30,7 @@ body {
   min-width: var(--content-min-width);
   padding: 3rem;
   box-sizing: border-box;
-  background-color: rgb(34, 34, 34);
+  background-color: rgba(0, 0, 0, 0.66);
 }
 
 /* Navbar.css */
@@ -82,10 +83,36 @@ body {
   color: var(--primary-color);
 }
 
+/* Banner */
+
+.banner {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  overflow: hidden;
+
+  img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(43, 43, 43, 0.33);
+  }
+}
+
 /* HeroSection.css */
 
 .hero {
-  height: 80vh;
+  height: 99vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -99,13 +126,14 @@ body {
 
 .hero p {
   font-size: 1.5rem;
-  color: #555;
+  margin-bottom: 32rem;
 }
 
 /* AboutSection.css */
 
 .about {
-  padding: 3rem;
+  height: 16vh;
+  padding: 3rem 3rem;
 }
 
 .about h2 {
@@ -113,13 +141,10 @@ body {
   margin-bottom: 1rem;
 }
 
-.about p {
-  color: #666;
-}
-
 /* ServicesSection.css */
 
 .services {
+  height: 16vh;
   padding: 3rem;
 }
 
@@ -139,6 +164,10 @@ body {
 }
 
 /* ContactForm.css */
+
+.contact {
+  height: 32vh;
+}
 
 .contact-form {
   min-width: 480px;
@@ -210,6 +239,26 @@ button[type="submit"]:hover {
 
 .footer p {
   margin: 0;
+}
+
+/* Caret */
+
+.custom-caret {
+  position: absolute;
+  width: 3px;
+  height: 1em;
+  background-color: rgb(255, 255, 255);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* Media Queries */

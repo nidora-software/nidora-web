@@ -6,9 +6,11 @@ function ServicesSection() {
     <section id="services" className="services">
       <h2>Our Services</h2>
       <ul>
+        <li>iOS Development</li>
+        <li>tvOS Development</li>
+        <li>Android Development</li>
+        <li>Blockchain Development</li>
         <li>Consultation Services</li>
-        <li>Product Development</li>
-        <li>Custom Solutions</li>
       </ul>
     </section>
   );
