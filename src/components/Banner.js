@@ -1,12 +1,13 @@
 /* Navbar.js */
 import React from 'react';
-import BannerBG from '../assets/images/banner.webp';
 
 function Banner() {
   return (
     <nav className="banner">
       <div className="banner-content">
-        <img src={BannerBG} alt="banner" />
+        <div className='banner-img-1' />
+        <div className='banner-spacer' />
+        <div className='banner-img-2' />
       </div>
       <div className='overlay' />
     </nav>
