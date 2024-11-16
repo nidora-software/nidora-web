@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 
 function TypingAnimation({ text, speed = 100, caretInitialPosition }) {
+  const [trigger, setTrigger] = useState(false);
   const [displayedText, setDisplayedText] = useState('');
   const [index, setIndex] = useState(0);
   const [caretPosition, setCaretPosition] = useState({ left: 0, top: 0 });
 
   useEffect(() => {
+    if (!trigger) return;
     const speedFactor = Math.random() + 1;
     const interval = setInterval(() => {
       setCaretPosition({ left: caretPosition.left + caretInitialPosition, top: 0 })
@@ -23,7 +25,11 @@ function TypingAnimation({ text, speed = 100, caretInitialPosition }) {
     }
 
     return () => clearInterval(interval);
-  }, [index, text, speed, caretInitialPosition, caretPosition.left]);
+  }, [trigger, index, text, speed, caretInitialPosition, caretPosition.left]);
+
+  setTimeout(() => {
+    setTrigger(true);
+  }, 1000);
 
   return <div className='nidora-typing'>
     <h1 style={{ height: '1em', display: 'block', position: 'relative' }}>

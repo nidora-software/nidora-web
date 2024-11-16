@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { collection, addDoc } from 'firebase/firestore';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 
 function ContactForm({ db }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -68,6 +70,7 @@ function ContactForm({ db }) {
 
   return (
     <section id="contact" className="content-box contact-form">
+      <FontAwesomeIcon icon={faEnvelope} size='5x' />
       <h2>Contact Us</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
