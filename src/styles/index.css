@@ -11,6 +11,7 @@
 /* General Styles */
 html {
   scroll-behavior: smooth;
+  text-align: center;
 }
 
 body {
@@ -20,23 +21,18 @@ body {
   background-color: var(--bg-color);
   color: var(--content-color);
   overflow-x: hidden;
+  background-image: url("../assets/images/banner1.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.App {
-  text-align: center;
-}
-
+/* Content */
 .content {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
+  min-height: 87vh;
+  display: inline-block;
   min-width: var(--content-min-width);
-  padding: 3rem;
-  box-sizing: border-box;
-  background-color: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(4px);
+  align-content: center;
 }
 
 /* Navbar.css */
@@ -51,7 +47,7 @@ body {
     display: inline-flex;
     min-width: var(--content-min-width);
     padding: 0.2rem 4rem;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
   }
 }
@@ -71,7 +67,7 @@ body {
 
 .nav-links {
   list-style-type: none;
-  display: flex;
+  display: none;
 }
 
 .nav-links li {
@@ -88,71 +84,37 @@ body {
   color: var(--primary-color);
 }
 
-/* Banner */
-.banner {
-  width: 100%;
-  height: 100%;
-
-  .banner-content {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-  }
-
-  .banner-spacer {
-    position: relative;
-    width: 100%;
-    height: 240px;
-    background-color: #272228;
-  }
-
-  .banner-img-1 {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    background-image: url("../assets/images/banner1.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: repeat-y;
-  }
-
-  .banner-img-2 {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    background-image: url("../assets/images/banner2.webp");
-    background-size: cover;
-    background-position: center;
-    background-repeat: repeat-y;
-  }
-
-  .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-}
-
-/* HeroSection.css */
-.hero {
-  height: 99vh;
-  display: flex;
+/* Content Box */
+.content-box {
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-width: 320px;
+  padding: 2rem;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.85);
+  box-shadow: 0px 0px 8px 1px var(--primary-color);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  margin: 16px;
+  text-align: center;
 }
 
-.hero h1 {
+/* HomeSection.css */
+.home {
+  max-width: 760px;
+  padding: 64px 0 64px 0;
+  display: block;
+}
+
+.home h1 {
   font-size: 3rem;
   margin: 0;
 }
 
-.hero p {
+.home p {
   font-size: 1.5rem;
-  margin-bottom: 32rem;
 }
 
 /* AboutSection.css */
@@ -264,6 +226,10 @@ button[type="submit"]:hover {
   margin: 0;
 }
 
+/* Nidora Typing */
+.nidora-typing {
+}
+
 /* Caret */
 .custom-caret {
   position: absolute;
@@ -300,38 +266,8 @@ body::-webkit-scrollbar-thumb {
 }
 
 /* Media Queries */
-@media screen and (max-width: 2400px) {
-  .navbar-content {
-    width: 36vw;
-  }
-}
-
-@media screen and (max-width: 1920px) {
-  .navbar-content {
-    width: 48vw;
-  }
-}
-
 @media screen and (max-width: 768px) {
-  .App {
-    padding: 1.5rem;
-  }
-
-  .navbar-content {
-    width: 66vw;
-  }
-
-  .hero h1 {
-    font-size: 2.5rem;
-  }
-
-  .hero p {
-    font-size: 1.2rem;
-  }
-
-  .about,
-  .services,
-  .contact-form {
-    width: 90%;
+  .nav-links {
+    /* display: flex; */
   }
 }

@@ -6,10 +6,7 @@ function Banner() {
     <nav className="banner">
       <div className="banner-content">
         <div className='banner-img-1' />
-        <div className='banner-spacer' />
-        <div className='banner-img-2' />
       </div>
-      <div className='overlay' />
     </nav>
   );
 }

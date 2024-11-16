@@ -1,8 +1,6 @@
 import React from 'react';
 import Navbar from './components/Navbar';
-import Banner from './components/Banner';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
+import HomeSection from './components/HomeSection';
 import ServicesSection from './components/ServicesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -73,10 +71,8 @@ function App() {
   return (
     <div className="App">
       <Navbar />
-      <Banner />
       <div className="content">
-        <HeroSection />
-        <AboutSection />
+        {/* <HomeSection /> */}
         <ServicesSection />
         <ContactSection db={db} />
       </div>

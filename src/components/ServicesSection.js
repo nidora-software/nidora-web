@@ -3,7 +3,7 @@ import React from 'react';
 
 function ServicesSection() {
   return (
-    <section id="services" className="services">
+    <section id="services" className="content-box services">
       <h2>Our Services</h2>
       <ul>
         <li>iOS Development</li>

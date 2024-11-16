@@ -67,7 +67,7 @@ function ContactForm({ db }) {
   };
 
   return (
-    <section id="contact" className="contact-form">
+    <section id="contact" className="content-box contact-form">
       <h2>Contact Us</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-group">
