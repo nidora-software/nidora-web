@@ -1,6 +1,5 @@
 import React from 'react';
 import Navbar from './components/Navbar';
-import HomeSection from './components/HomeSection';
 import ServicesSection from './components/ServicesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -72,7 +71,6 @@ function App() {
     <div className="App">
       <Navbar />
       <div className="content">
-        {/* <HomeSection /> */}
         <ServicesSection />
         <ContactSection db={db} />
       </div>
