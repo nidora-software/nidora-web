@@ -253,7 +253,7 @@ button[type="submit"]:hover {
   position: absolute;
   width: 3px;
   height: 1em;
-  background-color: rgb(255, 255, 255);
+  background-color: var(--content-color);
   animation: blink 1s step-end infinite;
 }
 
