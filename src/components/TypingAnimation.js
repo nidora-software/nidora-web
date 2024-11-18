@@ -32,7 +32,7 @@ function TypingAnimation({ text, speed = 100, caretInitialPosition }) {
   }, 1000);
 
   return <div className='nidora-typing'>
-    <h1 style={{ height: '1em', display: 'block', position: 'relative' }}>
+    <h1 style={{ display: 'inline-flex', position: 'relative' }}>
       {displayedText}
       <div className="custom-caret" style={{ left: caretPosition.left, top: caretPosition.top }} />
     </h1>

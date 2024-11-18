@@ -1,11 +1,20 @@
 /* index.css */
 
 :root {
+  --bg-color: #f8f8f8;
+  --content-box-bg-color: rgba(255, 255, 255, 0.95);
+  --bg-content-color: #222;
+  --content-color: #202020;
+  --primary-color: #ff7b00;
+  --content-min-width: 41vw;
+}
+
+.dark {
   --bg-color: #202020;
+  --content-box-bg-color: rgba(0, 0, 0, 0.95);
   --bg-content-color: #222;
   --content-color: #f8f8f8;
   --primary-color: #ff7b00;
-  --content-min-width: 41vw;
 }
 
 /* General Styles */
@@ -15,7 +24,7 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Montserrat", sans-serif;
   margin: 0;
   padding: 0;
   background-color: var(--bg-color);
@@ -29,7 +38,7 @@ body {
 
 /* Content */
 .content {
-  min-height: 87vh;
+  min-height: 90vh;
   display: inline-block;
   min-width: var(--content-min-width);
   align-content: center;
@@ -40,29 +49,37 @@ body {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: #000;
+  background-color: var(--bg-color);
   box-shadow: 0px 16px 32px 4px var(--primary-color);
+  height: 64px;
 
   .navbar-content {
     display: inline-flex;
+    height: 100%;
     min-width: var(--content-min-width);
-    padding: 0.2rem 4rem;
-    justify-content: flex-start;
-    align-items: center;
+    justify-content: space-between;
+
+    .logo {
+      display: inline-flex;
+      float: left;
+
+      img {
+        overflow: hidden;
+        transition-duration: 0.4s;
+        transition-property: transform;
+        transition-timing-function: ease-out;
+        /* border: 1px solid green; */
+      }
+
+      img:hover {
+        transform: rotate(90deg);
+        -webkit-transform: rotate(90deg);
+      }
+
+      .nidora-typing {
+      }
+    }
   }
-}
-
-.logo {
-  overflow: hidden;
-  transition-duration: 0.4s;
-  transition-property: transform;
-  transition-timing-function: ease-out;
-  /* border: 1px solid green; */
-}
-
-.logo:hover {
-  transform: rotate(90deg);
-  -webkit-transform: rotate(90deg);
 }
 
 .nav-links {
@@ -93,7 +110,7 @@ body {
   min-width: 320px;
   padding: 2rem;
   box-sizing: border-box;
-  background-color: rgba(0, 0, 0, 0.92);
+  background-color: var(--content-box-bg-color);
   box-shadow: 0px 0px 32px 4px #000;
   backdrop-filter: blur(4px);
   border-radius: 16px;
@@ -220,26 +237,32 @@ button[type="submit"]:hover {
 /* Footer.css */
 .footer {
   position: relative;
-  background-color: #000;
-  padding: 2rem 1rem;
+  background-color: var(--bg-color);
   box-shadow: 0px -16px 32px 4px var(--primary-color);
+  height: 64px;
+  align-content: center;
 }
 
 .footer p {
   margin: 0;
 }
 
-/* Nidora Typing */
-.nidora-typing {
-}
-
 /* Caret */
 .custom-caret {
+  display: inline-flex;
   position: absolute;
   width: 3px;
   height: 1em;
   background-color: rgb(255, 255, 255);
   animation: blink 1s step-end infinite;
+}
+
+/* Icon Button */
+.icon-button {
+  border: none;
+  background-color: transparent;
+  color: var(--content-color);
+  cursor: pointer;
 }
 
 @keyframes blink {
