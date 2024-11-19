@@ -72,7 +72,7 @@ function ContactForm({ db }) {
     <section id="contact" className="content-box contact-form">
       <FontAwesomeIcon icon={faEnvelope} size='5x' />
       <h2>Contact Us</h2>
-      <form onSubmit={handleSubmit}>
+      <form style={{ width: "100%" }} onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="name">Name</label>
           <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required />

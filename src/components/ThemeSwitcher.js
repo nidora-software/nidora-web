@@ -35,7 +35,7 @@ const ThemeSwitcher = () => {
   }
 
   return (
-    <div style={{ alignContent: "center" }}>
+    <div style={{ width: "64px", alignContent: "center" }}>
       <button className='icon-button' onClick={() => _toggleTheme()}>
         <FontAwesomeIcon icon={themeIcon} size='2x' />
       </button>
