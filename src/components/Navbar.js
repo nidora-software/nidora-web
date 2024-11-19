@@ -10,7 +10,7 @@ function Navbar() {
       <div className="navbar-content">
         <div className="logo">
           <img src={logo} alt="logo" width={64} height={64} />
-          <TypingAnimation text="nidora.dev" caretInitialPosition={13} />
+          <TypingAnimation text="nidora.dev" caretInitialPosition={18} />
         </div>
         <ThemeSwitcher />
         <ul className="nav-links">

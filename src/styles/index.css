@@ -83,6 +83,23 @@ body {
       }
 
       .nidora-typing {
+        display: block;
+        align-content: center;
+        h1 {
+          margin: 0 auto;
+          font-size: 2rem;
+          .custom-caret {
+            display: inline-flex;
+            position: absolute;
+            width: 4px;
+            height: 1em;
+            background-color: var(--content-color);
+            transition: background-color var(--transition-duration)
+                var(--transition-timing),
+              color var(--transition-duration) var(--transition-timing);
+            animation: blink 1s step-end infinite;
+          }
+        }
       }
     }
   }
@@ -149,7 +166,6 @@ body {
 }
 
 .about h2 {
-  font-size: 2rem;
   margin-bottom: 1rem;
 }
 
@@ -159,7 +175,6 @@ body {
 }
 
 .services h2 {
-  font-size: 2rem;
   margin-bottom: 1rem;
 }
 
@@ -184,7 +199,6 @@ body {
 }
 
 .contact-form h2 {
-  font-size: 2rem;
   margin-bottom: 1rem;
 }
 
@@ -257,19 +271,6 @@ button[type="submit"]:hover {
 
 .footer p {
   margin: 0;
-}
-
-/* Caret */
-.custom-caret {
-  display: inline-flex;
-  position: absolute;
-  width: 3px;
-  height: 1em;
-  background-color: var(--content-color);
-  transition: background-color var(--transition-duration)
-      var(--transition-timing),
-    color var(--transition-duration) var(--transition-timing);
-  animation: blink 1s step-end infinite;
 }
 
 /* Icon Button */

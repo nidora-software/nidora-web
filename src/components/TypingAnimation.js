@@ -29,11 +29,11 @@ function TypingAnimation({ text, speed = 100, caretInitialPosition }) {
 
   setTimeout(() => {
     setTrigger(true);
-  }, 1000);
+  }, 2000);
 
   return <div className='nidora-typing'>
     <h1 style={{ display: 'inline-flex', position: 'relative' }}>
-      {displayedText}
+      {displayedText.length > 0 ? displayedText : '\u00A0'}
       <div className="custom-caret" style={{ left: caretPosition.left, top: caretPosition.top }} />
     </h1>
   </div>;
