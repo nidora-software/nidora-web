@@ -32,8 +32,7 @@ body {
   padding: 0;
   background-color: var(--bg-color);
   color: var(--content-color);
-  transition: background-color var(--transition-duration)
-      var(--transition-timing),
+  transition: background-color var(--transition-duration) var(--transition-timing),
     color var(--transition-duration) var(--transition-timing);
   background-image: url("../assets/images/banner1.webp");
   background-size: cover;
@@ -54,8 +53,7 @@ body {
   top: 0;
   z-index: 1000;
   background-color: var(--bg-color);
-  transition: background-color var(--transition-duration)
-      var(--transition-timing),
+  transition: background-color var(--transition-duration) var(--transition-timing),
     color var(--transition-duration) var(--transition-timing);
   box-shadow: 0px 16px 32px 4px var(--primary-color);
   height: 64px;
@@ -85,17 +83,18 @@ body {
       .nidora-typing {
         display: block;
         align-content: center;
+
         h1 {
           margin: 0 auto;
           font-size: 2rem;
+
           .custom-caret {
             display: inline-flex;
             position: absolute;
             width: 4px;
             height: 1em;
             background-color: var(--content-color);
-            transition: background-color var(--transition-duration)
-                var(--transition-timing),
+            transition: background-color var(--transition-duration) var(--transition-timing),
               color var(--transition-duration) var(--transition-timing);
             animation: blink 1s step-end infinite;
           }
@@ -133,8 +132,7 @@ body {
   padding: 2rem;
   box-sizing: border-box;
   background-color: var(--content-box-bg-color);
-  transition: background-color var(--transition-duration)
-      var(--transition-timing),
+  transition: background-color var(--transition-duration) var(--transition-timing),
     color var(--transition-duration) var(--transition-timing);
   box-shadow: 0px 0px 32px 4px #000;
   backdrop-filter: blur(4px);
@@ -244,8 +242,7 @@ button[type="submit"] {
   font-size: 1rem;
   color: #fff;
   background-color: #333;
-  transition: background-color var(--transition-duration)
-      var(--transition-timing),
+  transition: background-color var(--transition-duration) var(--transition-timing),
     color var(--transition-duration) var(--transition-timing);
   border: none;
   border-radius: 4px;
@@ -261,8 +258,7 @@ button[type="submit"]:hover {
 .footer {
   position: relative;
   background-color: var(--bg-color);
-  transition: background-color var(--transition-duration)
-      var(--transition-timing),
+  transition: background-color var(--transition-duration) var(--transition-timing),
     color var(--transition-duration) var(--transition-timing);
   box-shadow: 0px -16px 32px 4px var(--primary-color);
   height: 64px;
@@ -278,17 +274,18 @@ button[type="submit"]:hover {
   border: none;
   background-color: transparent;
   color: var(--content-color);
-  transition: background-color var(--transition-duration)
-      var(--transition-timing),
+  transition: background-color var(--transition-duration) var(--transition-timing),
     color var(--transition-duration) var(--transition-timing);
   cursor: pointer;
 }
 
 @keyframes blink {
+
   from,
   to {
     opacity: 1;
   }
+
   50% {
     opacity: 0;
   }
@@ -300,12 +297,15 @@ body::-webkit-scrollbar {
 }
 
 body::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0); /* color of the tracking area */
+  background: rgba(0, 0, 0, 0);
+  /* color of the tracking area */
 }
 
 body::-webkit-scrollbar-thumb {
-  background-color: rgb(120, 120, 120); /* color of the scroll thumb */
-  border-radius: 20px; /* roundness of the scroll thumb */
+  background-color: rgb(120, 120, 120);
+  /* color of the scroll thumb */
+  border-radius: 20px;
+  /* roundness of the scroll thumb */
   border: 3.2px solid rgba(0, 0, 0, 0);
   background-clip: padding-box;
 }
@@ -316,17 +316,21 @@ body::-webkit-scrollbar-thumb {
     width: 100%;
     padding-top: 64px;
   }
+
   .content-box {
     width: 94%;
     margin: 32px 0 64px 0;
     padding: 3rem 1rem 3rem 1rem;
   }
+
   .nav-links {
     /* display: flex; */
   }
+
   .navbar-content {
     width: 95%;
   }
+
   footer {
     margin-top: 32px;
   }

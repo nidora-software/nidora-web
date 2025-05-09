@@ -11,9 +11,9 @@ function ServicesSection() {
       <ul>
         <li>iOS Development</li>
         <br />
-        <li>tvOS Development</li>
-        <br />
         <li>Android Development</li>
+        <br />
+        <li>tvOS Development</li>
         <br />
         <li>Blockchain Development</li>
         <br />
