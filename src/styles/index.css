@@ -85,7 +85,7 @@ body::before {
 
 /* Content */
 .content {
-  min-height: 87vh;
+  min-height: 90vh;
   display: inline-block;
   align-content: center;
   position: relative;
