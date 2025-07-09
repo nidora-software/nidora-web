@@ -15,6 +15,10 @@ function ServicesSection() {
         <br />
         <li>tvOS Development</li>
         <br />
+        <li>React Native Development</li>
+        <br />
+        <li>AI Services</li>
+        <br />
         <li>Blockchain Development</li>
         <br />
         <li>Consultation Services</li>
