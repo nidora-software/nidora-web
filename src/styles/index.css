@@ -16,7 +16,7 @@
   --shadow-heavy: rgba(0, 0, 0, 0.16);
   --gradient-primary: linear-gradient(135deg, #ff7b00 0%, #ff9533 100%);
   --gradient-secondary: linear-gradient(135deg, #ffb366 0%, #ffd1a3 100%);
-  --content-min-width: 41vw;
+  --content-min-width: 64vw;
   --transition-duration: 0.3s;
   --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
   --border-radius: 16px;
@@ -46,7 +46,7 @@ html {
   font-family: "Tektur", monospace;
   scroll-behavior: smooth;
   text-align: center;
-  overflow-x: hidden;
+  overflow-x: visible;
   font-feature-settings: "kern" 1;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
