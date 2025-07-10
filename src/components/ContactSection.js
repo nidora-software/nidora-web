@@ -70,8 +70,7 @@ function ContactForm({ db }) {
 
   return (
     <section id="contact" className="content-box contact-form">
-      <FontAwesomeIcon icon={faEnvelope} size='4x' />
-      <h2>Contact Us</h2>
+      <h2><FontAwesomeIcon icon={faEnvelope} />&nbsp;Contact</h2>
       <form style={{ width: "100%" }} onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="name">Name</label>

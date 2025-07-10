@@ -6,8 +6,7 @@ import { faCode } from '@fortawesome/free-solid-svg-icons'
 function ServicesSection() {
   return (
     <section id="services" className="content-box services">
-      <FontAwesomeIcon icon={faCode} size='4x' />
-      <h2>Our Services</h2>
+      <h2><FontAwesomeIcon icon={faCode} />&nbsp;Services</h2>
       <ul>
         <li>iOS Development</li>
         <br />
