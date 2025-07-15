@@ -48,7 +48,7 @@ function App() {
           element.scrollIntoView({ behavior: 'smooth' });
 
           // Optionally, focus the element (for accessibility or highlighting)
-          element.focus();
+          (element as HTMLElement).focus();
         }
       }
     };

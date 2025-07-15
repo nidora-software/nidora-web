@@ -1,10 +1,10 @@
-/* Navbar.js */
+/* Navbar.tsx */
 import React from 'react';
 import logo from '../assets/images/logo.png';
 import TypingAnimation from './TypingAnimation';
 import ThemeSwitcher from './ThemeSwitcher';
 
-function Navbar() {
+const Navbar: React.FC = () => {
   return (
     <nav className="navbar">
       <div className="navbar-content">

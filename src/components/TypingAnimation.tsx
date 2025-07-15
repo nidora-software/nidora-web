@@ -1,12 +1,18 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 
-function TypingAnimation({ text, speed = 128 }) {
-  const [displayedText, setDisplayedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const timeoutRef = useRef(null);
-  const indexRef = useRef(0);
+interface TypingAnimationProps {
+  text: string;
+  speed?: number;
+  caretInitialPosition?: number;
+}
 
-  const getTypingSpeed = useCallback((char, prevChar, isDeleting) => {
+const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) => {
+  const [displayedText, setDisplayedText] = useState<string>('');
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const indexRef = useRef<number>(0);
+
+  const getTypingSpeed = useCallback((char: string, prevChar: string, isDeleting: boolean): number => {
     // Base speed with human-like variation
     let baseSpeed = speed + (Math.random() * 100 - 50);
 

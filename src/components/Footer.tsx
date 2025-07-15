@@ -1,7 +1,7 @@
-/* Footer.js */
+/* Footer.tsx */
 import React from 'react';
 
-function Footer() {
+const Footer: React.FC = () => {
   return (
     <footer className="footer">
       <p>&copy; {new Date().getFullYear()} Nidora Software. All rights reserved.</p>

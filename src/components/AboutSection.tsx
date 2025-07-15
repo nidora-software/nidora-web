@@ -1,7 +1,7 @@
-/* AboutSection.js */
+/* AboutSection.tsx */
 import React from 'react';
 
-function AboutSection() {
+const AboutSection: React.FC = () => {
   return (
     <section id="about" className="about">
       <h2>About Us</h2>

@@ -1,28 +1,37 @@
 import React, { useState, useRef } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
-import { collection, addDoc } from 'firebase/firestore';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { collection, addDoc, Firestore } from 'firebase/firestore';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 
-function ContactForm({ db }) {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [captchaVerified, setCaptchaVerified] = useState(false);
-  const recaptchaRef = useRef(null);
+interface ContactFormProps {
+  db: Firestore;
+}
 
-  const handleChange = (e) => {
+interface FormData {
+  name: string;
+  email: string;
+  message: string;
+}
+
+const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
+  const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' });
+  const [captchaVerified, setCaptchaVerified] = useState<boolean>(false);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleCaptchaChange = (value) => {
+  const handleCaptchaChange = (value: string | null) => {
     setCaptchaVerified(!!value);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (captchaVerified) {
       try {
-
         const ts = new Date();
 
         const emailBody = `
@@ -94,7 +103,6 @@ function ContactForm({ db }) {
       </form>
     </section>
   );
-
 }
 
 export default ContactForm;

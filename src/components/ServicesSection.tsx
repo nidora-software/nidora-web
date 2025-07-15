@@ -1,9 +1,9 @@
-/* ServicesSection.js */
+/* ServicesSection.tsx */
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCode } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCode } from '@fortawesome/free-solid-svg-icons';
 
-function ServicesSection() {
+const ServicesSection: React.FC = () => {
   return (
     <section id="services" className="content-box services">
       <h2><FontAwesomeIcon icon={faCode} />&nbsp;Services</h2>

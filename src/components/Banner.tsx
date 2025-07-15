@@ -1,7 +1,7 @@
-/* Navbar.js */
+/* Banner.tsx */
 import React from 'react';
 
-function Banner() {
+const Banner: React.FC = () => {
   return (
     <nav className="banner">
       <div className="banner-content">

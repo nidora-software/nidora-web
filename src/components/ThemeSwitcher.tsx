@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useTheme } from "./ThemeContext";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faSun, faMoon } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faSun, faMoon } from '@fortawesome/free-solid-svg-icons';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
-const ThemeSwitcher = () => {
+const ThemeSwitcher: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
-
-  const [themeIcon, setThemeIcon] = useState(faSun);
+  const [themeIcon, setThemeIcon] = useState<IconDefinition>(faSun);
 
   useEffect(() => {
     switch (theme) {
@@ -21,7 +21,7 @@ const ThemeSwitcher = () => {
     }
   }, [theme]);
 
-  function _toggleTheme() {
+  function _toggleTheme(): void {
     switch (theme) {
       case "light":
         toggleTheme("dark");

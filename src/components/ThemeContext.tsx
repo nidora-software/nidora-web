@@ -1,14 +1,25 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
-const ThemeContext = createContext();
+type Theme = "light" | "dark" | "system";
 
-export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState("system");
+interface ThemeContextType {
+  theme: Theme;
+  toggleTheme: (newTheme: Theme) => void;
+}
+
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+
+interface ThemeProviderProps {
+  children: ReactNode;
+}
+
+export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
+  const [theme, setTheme] = useState<Theme>("system");
 
   // Update theme dynamically
-  const applyTheme = (newTheme) => {
+  const applyTheme = (newTheme: Theme) => {
     const root = document.documentElement;
-    const themes = ["light", "dark"];
+    const themes: Theme[] = ["light", "dark"];
 
     if (themes.includes(newTheme)) {
       root.classList.remove(...themes);
@@ -24,7 +35,7 @@ export const ThemeProvider = ({ children }) => {
 
   // Persist user preference
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "system";
+    const savedTheme = (localStorage.getItem("theme") as Theme) || "system";
     if (savedTheme === "system") {
       const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
       const systemTheme = mediaQuery.matches ? "dark" : "light";
@@ -37,7 +48,7 @@ export const ThemeProvider = ({ children }) => {
   // Listen for system preference changes
   useEffect(() => {
     if (theme === "system") {
-      const listener = (e) => {
+      const listener = (e: MediaQueryListEvent) => {
         const systemTheme = e.matches ? "dark" : "light";
         applyTheme(systemTheme);
       };
@@ -48,7 +59,7 @@ export const ThemeProvider = ({ children }) => {
     }
   }, [theme]);
 
-  const toggleTheme = (newTheme) => {
+  const toggleTheme = (newTheme: Theme) => {
     localStorage.setItem("theme", newTheme);
     applyTheme(newTheme);
   };
@@ -60,4 +71,10 @@ export const ThemeProvider = ({ children }) => {
   );
 };
 
-export const useTheme = () => useContext(ThemeContext);
+export const useTheme = () => {
+  const context = useContext(ThemeContext);
+  if (context === undefined) {
+    throw new Error('useTheme must be used within a ThemeProvider');
+  }
+  return context;
+};
