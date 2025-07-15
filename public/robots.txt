@@ -1,3 +1,14 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Sitemap: https://nidora.dev/sitemap.xml
+
+# Disallow crawling of development files
+Disallow: /static/js/
+Disallow: /static/css/
+
+# Allow crawling of images
+Allow: /static/media/
+
+# Crawl delay for bots that support it
+Crawl-delay: 1

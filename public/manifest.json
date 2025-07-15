@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Nidora",
+  "name": "Nidora Software",
+  "description": "Expert iOS, Android, Blockchain, and AI development services",
   "icons": [
     {
       "src": "favicon.ico",
@@ -11,5 +12,7 @@
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "categories": ["business", "developer", "productivity"]
 }
