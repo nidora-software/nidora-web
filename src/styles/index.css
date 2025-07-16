@@ -60,7 +60,7 @@ body {
   color: var(--content-color);
   transition: background-color var(--transition-duration) var(--transition-timing),
     color var(--transition-duration) var(--transition-timing);
-  background-image: url("../assets/images/bg.jpeg");
+  background-image: url("../assets/images/bg.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -71,27 +71,44 @@ body {
   position: relative;
 }
 
-body::before {
-  content: '';
+
+/* Background Video */
+.background-video {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+  z-index: -2;
   pointer-events: none;
-  z-index: 0;
+  will-change: transform;
+}
+
+/* Video Overlay */
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
 }
 
 /* Content */
 .content {
   min-height: calc(100vh - 128px);
-  display: inline-block;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   position: relative;
   z-index: 1;
-  padding-top: 64px;
-  padding-bottom: 64px;
+  padding: 64px 20px;
+  box-sizing: border-box;
 }
 
 /* Navbar */
@@ -106,8 +123,6 @@ body::before {
   box-shadow: 0 2px 8px var(--shadow-light);
   height: 64px;
   border-bottom: 1px solid var(--border-color);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
 
   .navbar-content {
     display: inline-flex;
@@ -186,50 +201,25 @@ body::before {
 
 /* Content Box */
 .content-box {
-  display: inline-flex;
-  width: 400px;
+  display: flex;
+  width: 100%;
+  max-width: 600px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 32px;
   box-sizing: border-box;
-  background-color: var(--content-box-bg-color);
   transition: all var(--transition-duration) var(--transition-timing);
-  box-shadow:
-    0 4px 6px var(--shadow-light),
-    0 1px 3px var(--shadow-medium);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  margin: 16px;
+  margin: 32px 0;
   text-align: center;
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
   position: relative;
   overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
 }
 
-.content-box::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--gradient-primary);
-  opacity: 0;
-  transition: opacity var(--transition-duration) var(--transition-timing);
-}
-
-.content-box:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 12px 24px var(--shadow-light),
-    0 4px 8px var(--shadow-medium);
-  border-color: var(--primary-color);
-}
-
-.content-box:hover::before {
-  opacity: 1;
+.dark .content-box {
+  background-color: rgba(0, 0, 0, 0.9);
 }
 
 /* Home Section */
@@ -272,99 +262,74 @@ body::before {
 
 /* Services Section */
 .services {
-  padding: 24px;
+  padding: 28px;
+  width: 100%;
 }
 
 .services h2 {
-  margin-bottom: 12px;
-  font-size: 1.75rem;
+  margin-bottom: 20px;
+  font-size: 1.875rem;
   font-weight: 600;
   color: var(--content-color);
   position: relative;
-}
-
-.services h2::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 32px;
-  height: 2px;
-  background: var(--gradient-primary);
-  border-radius: 2px;
 }
 
 .services ul {
   list-style: none;
   padding: 0;
-  text-align: left;
+  margin: 0;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
 }
 
 .services li {
-  position: relative;
-  padding-left: 20px;
-  font-size: 1.125rem;
+  display: inline-block;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--content-color);
-  line-height: 1.3;
+  line-height: 1.2;
   transition: all var(--transition-duration) var(--transition-timing);
-  padding: 6px 24px;
-  border-radius: var(--border-radius-small);
+  padding: 10px 20px;
+  border-radius: 24px;
   background: transparent;
+  border: 2px solid var(--border-color);
+  cursor: default;
 }
 
 .services li:hover {
-  background: rgba(255, 123, 0, 0.05);
-  transform: translateX(4px);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 123, 0, 0.15);
 }
 
-.services li::before {
-  content: '';
-  position: absolute;
-  left: 8px;
-  top: 14px;
-  width: 8px;
-  height: 8px;
-  background: var(--gradient-primary);
-}
 
 /* Contact Section */
 .contact {
   height: auto;
-  min-height: 30vh;
+  width: 100%;
 }
 
 .contact-form {
-  padding: 24px;
+  padding: 28px;
+  width: 100%;
 }
 
 .contact-form h2 {
-  margin-bottom: 12px;
-  font-size: 1.75rem;
+  margin-bottom: 20px;
+  font-size: 1.875rem;
   font-weight: 600;
   color: var(--content-color);
   position: relative;
 }
 
-.contact-form h2::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 32px;
-  height: 2px;
-  background: var(--gradient-primary);
-  border-radius: 2px;
-}
-
 .form-group {
   text-align: left;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  width: 100%;
 }
 
 .form-group label {
@@ -454,8 +419,6 @@ button[type="submit"]:active {
   height: 64px;
   align-content: center;
   border-top: 1px solid var(--border-color);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
   z-index: 999;
 }
 
@@ -532,15 +495,12 @@ html {
 /* Media Queries */
 @media screen and (max-width: 1024px) {
   .content {
-    width: 100%;
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding: 64px 16px;
   }
 
   .content-box {
-    width: calc(100% - 32px);
-    margin: 16px;
-    padding: 20px 16px;
+    max-width: 500px;
+    padding: 28px 24px;
   }
 
   .navbar-content {
@@ -575,10 +535,14 @@ html {
 }
 
 @media screen and (max-width: 480px) {
+  .content {
+    padding: 64px 12px;
+  }
+
   .content-box {
-    width: calc(100% - 24px);
-    margin: 12px;
-    padding: 16px 12px;
+    max-width: 100%;
+    padding: 20px 16px;
+    margin: 12px 0;
   }
 
   .navbar-content {
@@ -608,13 +572,7 @@ html {
   }
 
   .services li {
-    font-size: 1rem;
-    padding: 6px 8px 6px 20px;
-  }
-
-  .services li::before {
-    left: 6px;
-    width: 5px;
-    height: 5px;
+    font-size: 0.9rem;
+    padding: 8px 16px;
   }
 }

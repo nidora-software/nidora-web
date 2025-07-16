@@ -69,6 +69,16 @@ function App() {
 
   return (
     <div className="App">
+      <video
+        className="background-video"
+        src={require('./assets/videos/bg.mp4')}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+      />
+      <div className="video-overlay" />
       <Navbar />
       <div className="content">
         <ServicesSection />
