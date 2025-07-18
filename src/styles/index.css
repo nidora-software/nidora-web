@@ -319,7 +319,7 @@ body {
 }
 
 .dark .services li {
-  border: 2px solid var(--border-color);
+  border: 2px solid var(--text-muted);
 }
 
 .services li:hover {
