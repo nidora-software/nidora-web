@@ -3,14 +3,14 @@
 :root {
   /* Light Theme Colors */
   --bg-color: #fafaf8;
-  --content-box-bg-color: rgba(248, 247, 245, 0.95);
+  --content-box-bg-color: rgba(248, 247, 245, 1);
   --bg-content-color: #1a1a1a;
   --content-color: #2d2d2d;
   --primary-color: #ff7b00;
   --secondary-color: #ff9533;
   --accent-color: #ffb366;
   --text-muted: #666666;
-  --border-color: #e8e6e3;
+  --border-color: #e8e6e333;
   --shadow-light: rgba(0, 0, 0, 0.08);
   --shadow-medium: rgba(0, 0, 0, 0.12);
   --shadow-heavy: rgba(0, 0, 0, 0.16);
@@ -33,7 +33,7 @@
   --secondary-color: #ffa347;
   --accent-color: #ffb366;
   --text-muted: #a0a0a0;
-  --border-color: #333333;
+  --border-color: #33333333;
   --shadow-light: rgba(255, 255, 255, 0.05);
   --shadow-medium: rgba(255, 255, 255, 0.08);
   --shadow-heavy: rgba(255, 255, 255, 0.12);
