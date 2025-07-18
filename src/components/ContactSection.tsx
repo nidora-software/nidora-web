@@ -82,16 +82,13 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
       <h2><FontAwesomeIcon icon={faEnvelope} />&nbsp;Contact</h2>
       <form style={{ width: "100%" }} onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="name">Name</label>
-          <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required />
+          <input type="text" id="name" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
         </div>
         <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required />
+          <input type="email" id="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
         </div>
         <div className="form-group">
-          <label htmlFor="message">Message</label>
-          <textarea id="message" name="message" value={formData.message} onChange={handleChange} rows={4} required></textarea>
+          <textarea id="message" name="message" placeholder="Message" value={formData.message} onChange={handleChange} rows={4} required></textarea>
         </div>
         <ReCAPTCHA
           ref={recaptchaRef}
