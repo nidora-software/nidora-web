@@ -78,26 +78,28 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
   };
 
   return (
-    <section id="contact" className="content-box contact-form">
-      <h2><FontAwesomeIcon icon={faEnvelope} />&nbsp;Contact</h2>
-      <form style={{ width: "100%" }} onSubmit={handleSubmit}>
-        <div className="form-group">
-          <input type="text" id="name" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
-        </div>
-        <div className="form-group">
-          <input type="email" id="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
-        </div>
-        <div className="form-group">
-          <textarea id="message" name="message" placeholder="Message" value={formData.message} onChange={handleChange} rows={4} required></textarea>
-        </div>
-        <ReCAPTCHA
-          ref={recaptchaRef}
-          sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
-          onChange={handleCaptchaChange}
-          className="g-recaptcha"
-        />
-        <button type="submit">Send Message</button>
-      </form>
+    <section id="contact" className="section">
+      <div className="section-content">
+        <h2><FontAwesomeIcon icon={faEnvelope} /> Contact</h2>
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-group">
+            <input type="text" id="name" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
+          </div>
+          <div className="form-group">
+            <input type="email" id="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+          </div>
+          <div className="form-group">
+            <textarea id="message" name="message" placeholder="Message" value={formData.message} onChange={handleChange} rows={6} required></textarea>
+          </div>
+          <ReCAPTCHA
+            ref={recaptchaRef}
+            sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
+            onChange={handleCaptchaChange}
+            className="g-recaptcha"
+          />
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
     </section>
   );
 }

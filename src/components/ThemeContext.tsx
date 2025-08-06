@@ -33,15 +33,22 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     setTheme(newTheme);
   };
 
-  // Persist user preference
+  // Apply theme immediately on mount before render
   useEffect(() => {
+    // Apply theme synchronously on mount to prevent flash
     const savedTheme = (localStorage.getItem("theme") as Theme) || "system";
+    const root = document.documentElement;
+    const themes: Theme[] = ["light", "dark"];
+    
     if (savedTheme === "system") {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const systemTheme = mediaQuery.matches ? "dark" : "light";
-      applyTheme(systemTheme);
-    } else {
-      applyTheme(savedTheme);
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.classList.remove(...themes);
+      root.classList.add(systemTheme);
+      setTheme("system");
+    } else if (themes.includes(savedTheme)) {
+      root.classList.remove(...themes);
+      root.classList.add(savedTheme);
+      setTheme(savedTheme);
     }
   }, []);
 

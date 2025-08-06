@@ -105,6 +105,20 @@
         }
       }
     </script>
+    <script>
+      // Prevent flash of unstyled content (FOUC) by applying theme immediately
+      (function() {
+        const savedTheme = localStorage.getItem('theme') || 'system';
+        const root = document.documentElement;
+        
+        if (savedTheme === 'system') {
+          const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          root.classList.add(systemTheme);
+        } else if (savedTheme === 'dark' || savedTheme === 'light') {
+          root.classList.add(savedTheme);
+        }
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

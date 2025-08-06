@@ -35,11 +35,9 @@ const ThemeSwitcher: React.FC = () => {
   }
 
   return (
-    <div style={{ width: "64px", alignContent: "center" }}>
-      <button className='icon-button' onClick={() => _toggleTheme()}>
-        <FontAwesomeIcon icon={themeIcon} size='2x' />
-      </button>
-    </div>
+    <button className='icon-button theme-switcher' onClick={() => _toggleTheme()}>
+      <FontAwesomeIcon icon={themeIcon} className={`theme-icon ${theme === 'light' ? 'light-icon' : 'dark-icon'}`} />
+    </button>
   );
 };
 

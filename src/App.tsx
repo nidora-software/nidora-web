@@ -1,9 +1,10 @@
 import React from 'react';
 import Navbar from './components/Navbar';
+import HomeSection from './components/HomeSection';
+import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import VideoBackground from './components/VideoBackground';
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
@@ -70,9 +71,10 @@ function App() {
 
   return (
     <div className="App">
-      <VideoBackground src={require('./assets/videos/bg.mp4')} />
       <Navbar />
       <div className="content">
+        <HomeSection />
+        <AboutSection />
         <ServicesSection />
         <ContactSection db={db} />
       </div>
