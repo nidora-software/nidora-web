@@ -180,17 +180,27 @@ body {
   transition: padding 500ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.navbar:not(.navbar-scrolled) {
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background-color: hsl(var(--background) / 0.95);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid hsl(var(--border) / 0.15);
+  opacity: 1;
+  transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.navbar.navbar-scrolled::before {
+  opacity: 0;
 }
 
 .navbar.navbar-scrolled {
   padding: 0.75rem 0;
-  background-color: transparent;
-  backdrop-filter: none;
-  border-bottom: 1px solid transparent;
 }
 
 .navbar-content {
@@ -199,29 +209,40 @@ body {
   align-items: center;
   width: 100%;
   height: auto;
-  transition: max-width 500ms cubic-bezier(0.4, 0, 0.2, 1),
-              padding 500ms cubic-bezier(0.4, 0, 0.2, 1),
-              background-color 500ms cubic-bezier(0.4, 0, 0.2, 1),
-              backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1),
-              border-radius 500ms cubic-bezier(0.4, 0, 0.2, 1),
-              border 500ms cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 500ms cubic-bezier(0.4, 0, 0.2, 1);
   padding: 1.5rem 3rem;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.navbar-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+  opacity: 0;
+  transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
 }
 
 .navbar:not(.navbar-scrolled) .navbar-content {
   max-width: 100%;
-  background-color: transparent;
-  backdrop-filter: none;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
+  transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navbar.navbar-scrolled .navbar-content {
   max-width: 800px;
   padding: 0.875rem 2rem;
+  transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar.navbar-scrolled .navbar-content::before {
+  opacity: 1;
   background-color: hsl(var(--background) / 0.98);
   backdrop-filter: blur(12px);
   border-radius: 1rem;
