@@ -12,9 +12,6 @@ const Footer: React.FC = () => {
         <p>
           Transforming ideas into powerful digital solutions
         </p>
-        <p>
-          Contact us at: <a href="mailto:info@nidora.dev" style={{ color: 'inherit', textDecoration: 'underline' }}>info@nidora.dev</a>
-        </p>
         <div className="copyright">
           <p>&copy; {new Date().getFullYear()} Nidora Software. All rights reserved.</p>
         </div>

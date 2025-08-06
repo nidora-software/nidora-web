@@ -1,8 +1,6 @@
 import React, { useState, useRef } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { collection, addDoc, Firestore } from 'firebase/firestore';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 
 interface ContactFormProps {
   db: Firestore;
@@ -80,7 +78,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
   return (
     <section id="contact" className="section">
       <div className="section-content">
-        <h2><FontAwesomeIcon icon={faEnvelope} /> Contact</h2>
+        <h2>Contact</h2>
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <input type="text" id="name" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />

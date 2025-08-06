@@ -2,7 +2,6 @@
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
-  faCode, 
   faRobot, 
   faTv, 
   faCubes,
@@ -26,7 +25,7 @@ const ServicesSection: React.FC = () => {
     <section id="services" className="section services-section">
       <ServicesParticles />
       <div className="section-content">
-        <h2><FontAwesomeIcon icon={faCode} /> Services</h2>
+        <h2>Services</h2>
         <ul>
           {services.map((service, index) => (
             <li key={index} className={service.className}>
