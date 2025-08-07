@@ -316,14 +316,14 @@ body {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.75rem;
 }
 
 .nav-links {
   list-style-type: none;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
 }
@@ -338,13 +338,13 @@ body {
   text-decoration: none;
   color: hsl(var(--muted-foreground));
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 0.5rem 0.75rem;
+  padding: 0.4rem 0.4rem;
 }
 
 .navbar.navbar-scrolled .nav-links a {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .nav-links a:hover {
@@ -743,6 +743,256 @@ body {
 }
 
 
+/* References Section */
+#references {
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, hsl(var(--secondary) / 0.05) 0%, transparent 50%),
+    linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--muted) / 0.1) 50%, hsl(var(--background)) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  position: relative;
+}
+
+#references::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      hsl(var(--primary) / 0.03) 0,
+      hsl(var(--primary) / 0.03) 1px,
+      transparent 1px,
+      transparent 15px,
+      hsl(var(--secondary) / 0.03) 15px,
+      hsl(var(--secondary) / 0.03) 16px,
+      transparent 16px,
+      transparent 30px
+    );
+  z-index: 0;
+  pointer-events: none;
+}
+
+#references::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--border) / 0.5), transparent);
+}
+
+#references h2 {
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.references-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+a.reference-card,
+.reference-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--background));
+  transition: all var(--transition-duration) var(--transition-timing);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  text-decoration: none;
+}
+
+.reference-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.03;
+  z-index: 0;
+  transition: opacity var(--transition-duration) var(--transition-timing);
+}
+
+a.reference-card:hover,
+.reference-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px hsl(var(--foreground) / 0.15);
+  background: hsl(var(--muted) / 0.1);
+}
+
+.reference-card:hover::before {
+  opacity: 0.05;
+}
+
+.reference-logo {
+  max-width: 180px;
+  max-height: 80px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0.95);
+  transition: all var(--transition-duration) var(--transition-timing);
+}
+
+a.reference-card:hover .reference-logo,
+.reference-card:hover .reference-logo {
+  filter: brightness(1.05);
+  transform: scale(1.05);
+}
+
+.dark .reference-logo {
+  filter: brightness(0.9) contrast(1.1);
+}
+
+.dark a.reference-card:hover .reference-logo,
+.dark .reference-card:hover .reference-logo {
+  filter: brightness(1) contrast(1.1);
+}
+
+.reference-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  color: hsl(var(--foreground));
+}
+
+/* Reference-specific styles */
+.reference-devsfield .reference-logo {
+  max-width: 280px;
+  max-height: 130px;
+}
+
+/* HubX SVG color handling */
+.reference-hubx .reference-logo {
+  filter: invert(0) brightness(1);
+  max-width: 120px;
+  max-height: 40px;
+}
+
+.dark .reference-hubx .reference-logo {
+  filter: invert(1) brightness(1);
+}
+
+/* Prevent filter changes on hover for HubX */
+a.reference-card.reference-hubx:hover .reference-logo,
+.reference-card.reference-hubx:hover .reference-logo {
+  filter: invert(0) brightness(1);
+  transform: scale(1.05);
+}
+
+.dark a.reference-card.reference-hubx:hover .reference-logo,
+.dark .reference-card.reference-hubx:hover .reference-logo {
+  filter: invert(1) brightness(1);
+}
+
+/* Reference-specific styles for cards without logos */
+.reference-daikin .reference-name {
+  color: hsl(200 80% 40%);
+}
+
+.dark .reference-daikin .reference-name {
+  color: hsl(200 80% 70%);
+}
+
+/* Responsive References */
+/* Responsive HubX logo */
+@media screen and (max-width: 768px) {
+  .reference-hubx .reference-logo {
+    max-width: 100px;
+    max-height: 35px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .reference-hubx .reference-logo {
+    max-width: 85px;
+    max-height: 30px;
+  }
+}
+
+/* Responsive References */
+@media screen and (max-width: 768px) {
+  .references-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+  }
+
+  .reference-card,
+  a.reference-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .reference-logo {
+    max-width: 150px;
+    max-height: 70px;
+  }
+
+  .reference-devsfield .reference-logo {
+    max-width: 230px;
+    max-height: 110px;
+  }
+
+  .reference-name {
+    font-size: 1.25rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #references h2 {
+    font-size: 1.75rem;
+  }
+
+  .reference-card,
+  a.reference-card {
+    padding: 1.5rem 1rem;
+    min-height: 120px;
+  }
+
+  .reference-logo {
+    max-width: 120px;
+    max-height: 60px;
+  }
+
+  .reference-devsfield .reference-logo {
+    max-width: 200px;
+    max-height: 95px;
+  }
+
+  .reference-name {
+    font-size: 1.1rem;
+  }
+}
+
 /* Contact Section */
 #contact {
   min-height: 100vh;
@@ -851,9 +1101,9 @@ button[type="submit"]:active {
   align-items: center;
   justify-content: center;
   border-top: 1px solid hsl(var(--border));
-  margin-top: 0;
-  margin-bottom: 0;
+  margin: 0;
   overflow: visible;
+  box-sizing: border-box;
 }
 
 /* Footer Pattern */
@@ -897,8 +1147,13 @@ button[type="submit"]:active {
   text-align: center;
   max-width: 1200px;
   width: 100%;
+  margin: 0 auto;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .footer p {
@@ -930,13 +1185,13 @@ button[type="submit"]:active {
   color: hsl(var(--foreground));
   transition: all var(--transition-duration) var(--transition-timing);
   cursor: pointer;
-  padding: 10px;
+  padding: 8px;
   border-radius: calc(var(--radius) - 2px);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   position: relative;
   overflow: hidden;
 }
@@ -947,8 +1202,8 @@ button[type="submit"]:active {
 }
 
 .theme-switcher .theme-icon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   transition: all var(--transition-duration) var(--transition-timing);
 }
 
@@ -1253,14 +1508,14 @@ html {
   }
 
   .icon-button {
-    width: 38px;
-    height: 38px;
-    padding: 8px;
+    width: 34px;
+    height: 34px;
+    padding: 7px;
   }
 
   .theme-switcher .theme-icon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .services {

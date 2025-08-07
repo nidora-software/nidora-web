@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import HomeSection from './components/HomeSection';
 import AboutSection from './components/AboutSection';
 import ServicesSection from './components/ServicesSection';
+import ReferencesSection from './components/ReferencesSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import { initializeApp } from 'firebase/app';
@@ -76,6 +77,7 @@ function App() {
         <HomeSection />
         <AboutSection />
         <ServicesSection />
+        <ReferencesSection />
         <ContactSection db={db} />
       </div>
       <Footer />

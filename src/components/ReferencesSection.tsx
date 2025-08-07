@@ -1,0 +1,71 @@
+import React from 'react';
+import aptapLogo from '../assets/images/aptap.png';
+import devsfieldLogo from '../assets/images/devsfield.png';
+import daikinLogo from '../assets/images/daikin.png';
+import hubxLogo from '../assets/images/hubx.svg';
+
+const ReferencesSection: React.FC = () => {
+  const references = [
+    { 
+      name: 'Devsfield', 
+      className: 'reference-devsfield',
+      logo: devsfieldLogo,
+      url: 'https://devsfield.com'
+    },
+    { 
+      name: 'ApTap', 
+      className: 'reference-aptap',
+      logo: aptapLogo,
+      url: 'https://aptap.co.uk'
+    },
+    { 
+      name: 'Daikin', 
+      className: 'reference-daikin',
+      logo: daikinLogo,
+      url: 'https://www.daikin.com'
+    },
+    { 
+      name: 'HubX', 
+      className: 'reference-hubx',
+      logo: hubxLogo,
+      url: 'https://hubx.co'
+    }
+  ];
+
+  return (
+    <section id="references" className="section references-section">
+      <div className="section-content">
+        <h2>References</h2>
+        <div className="references-grid">
+          {references.map((reference, index) => (
+            reference.url ? (
+              <a 
+                key={index} 
+                href={reference.url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className={`reference-card ${reference.className}`}
+              >
+                {reference.logo ? (
+                  <img src={reference.logo} alt={reference.name} className="reference-logo" />
+                ) : (
+                  <div className="reference-name">{reference.name}</div>
+                )}
+              </a>
+            ) : (
+              <div key={index} className={`reference-card ${reference.className}`}>
+                {reference.logo ? (
+                  <img src={reference.logo} alt={reference.name} className="reference-logo" />
+                ) : (
+                  <div className="reference-name">{reference.name}</div>
+                )}
+              </div>
+            )
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default ReferencesSection;
