@@ -5,20 +5,20 @@ import {
   faRobot, 
   faTv, 
   faCubes,
-  faLightbulb
+  faCode
 } from '@fortawesome/free-solid-svg-icons';
 import { faReact, faAndroid, faApple } from '@fortawesome/free-brands-svg-icons';
 import ServicesParticles from './ServicesParticles';
 
 const ServicesSection: React.FC = () => {
   const services = [
-    { name: 'iOS\nDevelopment', icon: faApple, className: 'service-ios' },
-    { name: 'Android\nDevelopment', icon: faAndroid, className: 'service-android' },
-    { name: 'tvOS\nDevelopment', icon: faTv, className: 'service-tvos' },
-    { name: 'React Native\nDevelopment', icon: faReact, className: 'service-react' },
-    { name: 'AI\nServices', icon: faRobot, className: 'service-ai' },
-    { name: 'Blockchain\nDevelopment', icon: faCubes, className: 'service-blockchain' },
-    { name: 'Consultation\nServices', icon: faLightbulb, className: 'service-consultation' }
+    { name: 'iOS', icon: faApple, className: 'service-ios' },
+    { name: 'Android', icon: faAndroid, className: 'service-android' },
+    { name: 'tvOS', icon: faTv, className: 'service-tvos' },
+    { name: 'Development', icon: faCode, className: 'service-consultation center-hex' },
+    { name: 'React', icon: faReact, className: 'service-react' },
+    { name: 'AI', icon: faRobot, className: 'service-ai' },
+    { name: 'Blockchain', icon: faCubes, className: 'service-blockchain' }
   ];
 
   return (
@@ -26,14 +26,16 @@ const ServicesSection: React.FC = () => {
       <ServicesParticles />
       <div className="section-content">
         <h2>Services</h2>
-        <ul>
-          {services.map((service, index) => (
-            <li key={index} className={service.className}>
-              <FontAwesomeIcon icon={service.icon} className="service-icon" />
-              <span className="service-name">{service.name}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="honeycomb-container">
+          <ul className="honeycomb">
+            {services.map((service, index) => (
+              <li key={index} className={`hexagon ${service.className}`}>
+                <FontAwesomeIcon icon={service.icon} className="service-icon" />
+                <span className="service-name">{service.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

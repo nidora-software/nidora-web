@@ -514,72 +514,157 @@ body {
   letter-spacing: -0.02em;
 }
 
-#services ul {
+.honeycomb-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 450px;
+  position: relative;
+}
+
+.honeycomb {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
+  position: relative;
+  width: 400px;
+  height: 400px;
 }
 
-/* Center last item in its own row */
-#services ul li:nth-child(7) {
-  grid-column: 2;
-}
-
-#services li {
+.hexagon {
+  width: 150px;
+  height: 130px;
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
+  gap: 0.4rem;
+  font-size: 1rem;
   font-weight: 500;
   color: hsl(var(--foreground));
-  line-height: 1.3;
-  transition: all var(--transition-duration) var(--transition-timing);
-  padding: 1.75rem 1.25rem;
-  border-radius: var(--radius);
-  border: 1px solid hsl(var(--border));
+  line-height: 1.2;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: default;
-  min-height: 120px;
-  position: relative;
-  overflow: hidden;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   background: linear-gradient(135deg, hsl(var(--muted) / 0.3), hsl(var(--muted) / 0.5));
 }
 
-#services li::before {
+/* Position hexagons in flower pattern around center */
+/* Center hexagon - Development */
+.hexagon:nth-child(4) {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Top hexagon - iOS */
+.hexagon:nth-child(1) {
+  top: calc(50% - 129px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Top-right hexagon - Android */
+.hexagon:nth-child(2) {
+  top: calc(50% - 64.5px);
+  left: calc(50% + 112.5px);
+  transform: translate(-50%, -50%);
+}
+
+/* Bottom-right hexagon - tvOS */
+.hexagon:nth-child(3) {
+  top: calc(50% + 64.5px);
+  left: calc(50% + 112.5px);
+  transform: translate(-50%, -50%);
+}
+
+/* Bottom hexagon - React */
+.hexagon:nth-child(5) {
+  top: calc(50% + 129px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Bottom-left hexagon - AI */
+.hexagon:nth-child(6) {
+  top: calc(50% + 64.5px);
+  left: calc(50% - 112.5px);
+  transform: translate(-50%, -50%);
+}
+
+/* Top-left hexagon - Blockchain */
+.hexagon:nth-child(7) {
+  top: calc(50% - 64.5px);
+  left: calc(50% - 112.5px);
+  transform: translate(-50%, -50%);
+}
+
+/* Style the center hexagon differently */
+.hexagon.center-hex {
+  width: 150px;
+  height: 130px;
+  font-size: 1rem;
+  font-weight: 700;
+  z-index: 2;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--secondary) / 0.1));
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+}
+
+.hexagon.center-hex .service-icon {
+  font-size: 3rem;
+  opacity: 0.2;
+}
+
+.hexagon.center-hex:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 40px hsl(var(--primary) / 0.4);
+  filter: brightness(1.25);
+}
+
+/* Add hexagon border effect */
+.hexagon::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: inherit;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  z-index: -1;
+}
+
+.hexagon::after {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  opacity: 0.03;
-  z-index: 0;
-  transition: opacity var(--transition-duration) var(--transition-timing);
+  background: linear-gradient(135deg, hsl(var(--border) / 0.3), hsl(var(--border) / 0.6));
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  z-index: -2;
 }
 
-#services li:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px hsl(var(--foreground) / 0.15);
+.hexagon:hover {
+  filter: brightness(1.15);
+  z-index: 10;
+  transform: translate(-50%, -50%) scale(1.1);
 }
 
-#services li:hover::before {
-  opacity: 0.05;
+.hexagon:hover::before {
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.15), hsl(var(--secondary) / 0.15));
 }
 
 .service-icon {
-  font-size: 4rem;
-  opacity: 0.08;
+  font-size: 3rem;
+  opacity: 0.15;
   position: absolute;
-  top: 50%;
+  top: 35%;
   left: 50%;
-  transform: translate(-50%, -50%) rotate(-15deg) scale(1.5);
+  transform: translate(-50%, -50%);
   z-index: 0;
   transition: all var(--transition-duration) var(--transition-timing);
 }
@@ -588,19 +673,20 @@ body {
   position: relative;
   z-index: 1;
   text-align: center;
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
   line-height: 1.2;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: pre-line;
+  margin-top: 1.2rem;
   text-shadow:
-    0 0 20px rgba(255, 255, 255, 0.9),
-    0 0 40px rgba(255, 255, 255, 0.8),
-    0 2px 4px rgba(0, 0, 0, 0.3),
-    0 1px 2px rgba(0, 0, 0, 0.5);
+    0 0 10px rgba(255, 255, 255, 0.7),
+    0 0 20px rgba(255, 255, 255, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.3);
   mix-blend-mode: normal;
 }
+
 
 .dark .service-name {
   text-shadow:
@@ -610,9 +696,13 @@ body {
     0 1px 2px rgba(255, 255, 255, 0.3);
 }
 
-#services li:hover .service-icon {
-  opacity: 0.12;
-  transform: translate(-50%, -50%) rotate(-20deg) scale(1.8);
+.hexagon:hover .service-icon {
+  opacity: 0.3;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.hexagon:hover .service-name {
+  color: hsl(var(--foreground));
 }
 
 /* Service-specific backgrounds */
@@ -1087,6 +1177,175 @@ button[type="submit"]:active {
   box-shadow: 0 4px 12px rgba(255, 123, 0, 0.3);
 }
 
+/* Responsive Hexagons */
+@media screen and (max-width: 768px) {
+  .honeycomb {
+    width: 350px;
+    height: 350px;
+  }
+
+  .honeycomb-container {
+    height: 400px;
+  }
+
+  .hexagon {
+    width: 118px;
+    height: 102px;
+    font-size: 0.85rem;
+  }
+
+  /* Adjust positions for tablet */
+  .hexagon:nth-child(1) {
+    top: calc(50% - 102px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(2) {
+    top: calc(50% - 51px);
+    left: calc(50% + 88.5px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(3) {
+    top: calc(50% + 51px);
+    left: calc(50% + 88.5px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(4) {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(5) {
+    top: calc(50% + 102px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(6) {
+    top: calc(50% + 51px);
+    left: calc(50% - 88.5px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(7) {
+    top: calc(50% - 51px);
+    left: calc(50% - 88.5px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon.center-hex {
+    width: 118px;
+    height: 102px;
+    font-size: 0.85rem;
+  }
+
+  .hexagon.center-hex .service-icon {
+    font-size: 2.4rem;
+  }
+
+  .service-icon {
+    font-size: 2.4rem;
+  }
+
+  .service-name {
+    font-size: 0.8rem;
+    margin-top: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .honeycomb {
+    width: 280px;
+    height: 280px;
+  }
+
+  .honeycomb-container {
+    height: 320px;
+  }
+
+  .hexagon {
+    width: 91px;
+    height: 79px;
+    font-size: 0.7rem;
+  }
+
+  /* Adjust positions for mobile */
+  .hexagon:nth-child(1) {
+    top: calc(50% - 79px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(2) {
+    top: calc(50% - 39.5px);
+    left: calc(50% + 68.25px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(3) {
+    top: calc(50% + 39.5px);
+    left: calc(50% + 68.25px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(4) {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(5) {
+    top: calc(50% + 79px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(6) {
+    top: calc(50% + 39.5px);
+    left: calc(50% - 68.25px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon:nth-child(7) {
+    top: calc(50% - 39.5px);
+    left: calc(50% - 68.25px);
+    transform: translate(-50%, -50%);
+  }
+
+  .hexagon.center-hex {
+    width: 91px;
+    height: 79px;
+    font-size: 0.7rem;
+  }
+
+  .hexagon.center-hex .service-icon {
+    font-size: 1.8rem;
+  }
+
+  .hexagon:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .hexagon.center-hex:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  .service-icon {
+    font-size: 1.8rem;
+    top: 38%;
+  }
+
+  .service-name {
+    font-size: 0.65rem;
+    margin-top: 0.7rem;
+    line-height: 1.1;
+  }
+}
+
 /* Footer */
 .footer {
   position: relative;
@@ -1416,33 +1675,6 @@ html {
     font-size: 0.9375rem;
   }
 
-  #services ul {
-    grid-template-columns: 1fr;
-    max-width: 300px;
-  }
-
-  #services ul li:nth-child(7) {
-    grid-column: 1;
-  }
-
-  #services li {
-    min-height: 100px;
-    padding: 1.5rem 1rem;
-    font-size: 0.85rem;
-  }
-
-  .service-name {
-    font-size: 0.95rem;
-  }
-
-  .service-icon {
-    font-size: 3rem;
-    transform: translate(-50%, -50%) rotate(-15deg) scale(1.3);
-  }
-
-  #services li:hover .service-icon {
-    transform: translate(-50%, -50%) rotate(-20deg) scale(1.5);
-  }
 
   .footer {
     min-height: auto;
@@ -1542,5 +1774,18 @@ html {
   .services li {
     font-size: 0.9rem;
     padding: 8px 16px;
+  }
+}
+
+/* Disable hover effects on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .hexagon:hover {
+    transform: translate(-50%, -50%) !important;
+    filter: brightness(1) !important;
+  }
+  
+  .hexagon.center-hex:hover {
+    transform: translate(-50%, -50%) !important;
+    filter: brightness(1) !important;
   }
 }
