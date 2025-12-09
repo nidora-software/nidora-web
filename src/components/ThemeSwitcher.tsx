@@ -9,28 +9,26 @@ const ThemeSwitcher: React.FC = () => {
   const [themeIcon, setThemeIcon] = useState<IconDefinition>(faSun);
 
   useEffect(() => {
-    switch (theme) {
-      case "light":
-        setThemeIcon(faMoon);
-        break;
-      case "dark":
-        setThemeIcon(faSun);
-        break;
-      default:
-        break;
+    if (theme === "light") {
+      setThemeIcon(faMoon);
+    } else if (theme === "dark") {
+      setThemeIcon(faSun);
+    } else {
+      // For "system" theme, check actual system preference
+      const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      setThemeIcon(isDark ? faSun : faMoon);
     }
   }, [theme]);
 
   function _toggleTheme(): void {
-    switch (theme) {
-      case "light":
-        toggleTheme("dark");
-        break;
-      case "dark":
-        toggleTheme("light");
-        break;
-      default:
-        break;
+    if (theme === "light") {
+      toggleTheme("dark");
+    } else if (theme === "dark") {
+      toggleTheme("light");
+    } else {
+      // For "system" theme, toggle based on current system preference
+      const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      toggleTheme(isDark ? "light" : "dark");
     }
   }
 
