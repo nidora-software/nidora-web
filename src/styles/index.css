@@ -1521,22 +1521,36 @@ button[type="submit"]:active {
   margin: 0.5rem 0;
 }
 
-/* Footer Theme Switcher */
-.footer-theme-switcher {
-  margin-top: 1.5rem;
+/* Footer Social Links */
+.footer-social-links {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-.footer-theme-switcher .icon-button {
+.footer-social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 44px;
   height: 44px;
+  border-radius: 50%;
+  color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--muted) / 0.5);
+  transition: all var(--transition-duration) var(--transition-timing);
 }
 
-.footer-theme-switcher .theme-icon {
-  width: 22px;
-  height: 22px;
+.footer-social-links a:hover {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--muted));
+  transform: translateY(-2px);
+}
+
+.footer-social-links svg {
+  width: 20px;
+  height: 20px;
 }
 
 /* Icon Button */
