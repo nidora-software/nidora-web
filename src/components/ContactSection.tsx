@@ -1,6 +1,6 @@
-import React, { useState, useRef } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
-import { collection, addDoc, Firestore } from 'firebase/firestore';
+import React, { useState, useRef } from "react";
+import ReCAPTCHA from "react-google-recaptcha";
+import { collection, addDoc, Firestore } from "firebase/firestore";
 
 interface ContactFormProps {
   db: Firestore;
@@ -13,11 +13,17 @@ interface FormData {
 }
 
 const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
-  const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    message: "",
+  });
   const [captchaVerified, setCaptchaVerified] = useState<boolean>(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
@@ -48,7 +54,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
           </html>
         `;
 
-        await addDoc(collection(db, 'contactMessages'), {
+        await addDoc(collection(db, "contactMessages"), {
           from: formData.email,
           replyTo: formData.email,
           name: formData.name,
@@ -60,18 +66,18 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
           timestamp: ts,
         });
 
-        alert('Message sent successfully!');
-        setFormData({ name: '', email: '', message: '' });
+        alert("Message sent successfully!");
+        setFormData({ name: "", email: "", message: "" });
         setCaptchaVerified(false);
         if (recaptchaRef.current) {
           recaptchaRef.current.reset();
         }
       } catch (error) {
-        console.error('Error sending message: ', error);
-        alert('Failed to send message. Please try again later.');
+        console.error("Error sending message: ", error);
+        alert("Failed to send message. Please try again later.");
       }
     } else {
-      alert('Please verify that you are not a robot.');
+      alert("Please verify that you are not a robot.");
     }
   };
 
@@ -87,30 +93,67 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
                 src="https://maps.google.com/maps?q=38.3167507,26.6550762&z=16&output=embed"
                 width="100%"
                 height="100%"
-                style={{ border: 0, borderRadius: 'calc(var(--radius) - 2px)' }}
+                style={{ border: 0, borderRadius: "calc(var(--radius) - 2px)" }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
             <div className="contact-address">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <p>Gülbahçe Mah. İçmeler Cad. No: 14/1, İç Kapı No: B05, Urla / İzmir</p>
+              <p>
+                Gülbahçe Mah. İçmeler Cad. No: 14/1, İç Kapı No: B05, Bilişim
+                Vadisi, Urla / İzmir
+              </p>
             </div>
           </div>
           <div className="contact-form-column">
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
-                <input type="text" id="name" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
               </div>
               <div className="form-group">
-                <input type="email" id="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
               </div>
               <div className="form-group">
-                <textarea id="message" name="message" placeholder="Message" value={formData.message} onChange={handleChange} rows={6} required></textarea>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  rows={6}
+                  required
+                ></textarea>
               </div>
               <ReCAPTCHA
                 ref={recaptchaRef}
@@ -125,6 +168,6 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
       </div>
     </section>
   );
-}
+};
 
 export default ContactForm;
