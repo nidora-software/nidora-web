@@ -79,24 +79,49 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
     <section id="contact" className="section">
       <div className="section-content">
         <h2>Contact</h2>
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="form-group">
-            <input type="text" id="name" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
+        <div className="contact-columns">
+          <div className="contact-map-column">
+            <div className="contact-map-wrapper">
+              <iframe
+                title="Nidora Office Location"
+                src="https://maps.google.com/maps?q=38.3167507,26.6550762&z=16&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, borderRadius: 'calc(var(--radius) - 2px)' }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <div className="contact-address">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <p>Gülbahçe Mah. İçmeler Cad. No: 14/1, İç Kapı No: B05, Urla / İzmir</p>
+            </div>
           </div>
-          <div className="form-group">
-            <input type="email" id="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+          <div className="contact-form-column">
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <div className="form-group">
+                <input type="text" id="name" name="name" placeholder="Name" value={formData.name} onChange={handleChange} required />
+              </div>
+              <div className="form-group">
+                <input type="email" id="email" name="email" placeholder="Email" value={formData.email} onChange={handleChange} required />
+              </div>
+              <div className="form-group">
+                <textarea id="message" name="message" placeholder="Message" value={formData.message} onChange={handleChange} rows={6} required></textarea>
+              </div>
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
+                onChange={handleCaptchaChange}
+                className="g-recaptcha"
+              />
+              <button type="submit">Send Message</button>
+            </form>
           </div>
-          <div className="form-group">
-            <textarea id="message" name="message" placeholder="Message" value={formData.message} onChange={handleChange} rows={6} required></textarea>
-          </div>
-          <ReCAPTCHA
-            ref={recaptchaRef}
-            sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
-            onChange={handleCaptchaChange}
-            className="g-recaptcha"
-          />
-          <button type="submit">Send Message</button>
-        </form>
+        </div>
       </div>
     </section>
   );
