@@ -574,6 +574,8 @@ body {
   height: 100%;
   z-index: 0;
   opacity: 0.6;
+  contain: strict;
+  will-change: transform;
 }
 
 .services-particles canvas {
@@ -605,7 +607,7 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 450px;
+  height: 540px;
   position: relative;
 }
 
@@ -614,19 +616,19 @@ body {
   padding: 0;
   margin: 0;
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: 480px;
+  height: 480px;
 }
 
 .hexagon {
-  width: 150px;
-  height: 130px;
+  width: 180px;
+  height: 156px;
   position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0;
   font-size: 1rem;
   font-weight: 500;
   color: hsl(var(--foreground));
@@ -647,78 +649,79 @@ body {
 
 /* Top hexagon - iOS */
 .hexagon:nth-child(1) {
-  top: calc(50% - 129px);
+  top: calc(50% - 155px);
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
 /* Top-right hexagon - Android */
 .hexagon:nth-child(2) {
-  top: calc(50% - 64.5px);
-  left: calc(50% + 112.5px);
+  top: calc(50% - 77.5px);
+  left: calc(50% + 135px);
   transform: translate(-50%, -50%);
 }
 
 /* Bottom-right hexagon - tvOS */
 .hexagon:nth-child(3) {
-  top: calc(50% + 64.5px);
-  left: calc(50% + 112.5px);
+  top: calc(50% + 77.5px);
+  left: calc(50% + 135px);
   transform: translate(-50%, -50%);
 }
 
 /* Bottom hexagon - React */
 .hexagon:nth-child(5) {
-  top: calc(50% + 129px);
+  top: calc(50% + 155px);
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
 /* Bottom-left hexagon - AI */
 .hexagon:nth-child(6) {
-  top: calc(50% + 64.5px);
-  left: calc(50% - 112.5px);
+  top: calc(50% + 77.5px);
+  left: calc(50% - 135px);
   transform: translate(-50%, -50%);
 }
 
 /* Top-left hexagon - Blockchain */
 .hexagon:nth-child(7) {
-  top: calc(50% - 64.5px);
-  left: calc(50% - 112.5px);
+  top: calc(50% - 77.5px);
+  left: calc(50% - 135px);
   transform: translate(-50%, -50%);
 }
 
 /* Style the center hexagon differently */
 .hexagon.center-hex {
-  width: 150px;
-  height: 130px;
+  width: 180px;
+  height: 156px;
   font-size: 1rem;
   font-weight: 700;
   z-index: 2;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--secondary) / 0.1));
-  box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  background: var(--gradient-primary);
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
 }
 
 .hexagon.center-hex .service-icon {
-  font-size: 3rem;
+  font-size: 7rem;
   opacity: 0.2;
 }
 
 .hexagon.center-hex:hover {
-  transform: translate(-50%, -50%) scale(1.1);
-  box-shadow: 0 0 40px hsl(var(--primary) / 0.4);
-  filter: brightness(1.25);
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 0 30px hsl(var(--primary) / 0.3);
+  filter: brightness(0.9);
 }
 
-/* Add hexagon border effect */
+/* White border on shared/intersected edges */
 .hexagon::before {
   content: '';
   position: absolute;
-  top: 2px;
-  left: 2px;
-  right: 2px;
-  bottom: 2px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: inherit;
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  /* Default: all edges inset (center hex — all 6 edges are shared) */
+  clip-path: polygon(26% 1.5%, 74% 1.5%, 99% 50%, 74% 98.5%, 26% 98.5%, 1% 50%);
   z-index: -1;
 }
 
@@ -729,28 +732,58 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, hsl(var(--border) / 0.3), hsl(var(--border) / 0.6));
+  background: var(--gradient-primary);
   clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   z-index: -2;
 }
 
-.hexagon:hover {
-  filter: brightness(1.15);
-  z-index: 10;
-  transform: translate(-50%, -50%) scale(1.1);
+/* Outer hexagons: only inset on shared edges, flush on exposed edges */
+/* Child 1 (top) — exposed: top, top-right, top-left */
+.hexagon:nth-child(1)::before {
+  clip-path: polygon(25% 0%, 75% 0%, 99% 50%, 74% 98.5%, 26% 98.5%, 1% 50%);
 }
 
-.hexagon:hover::before {
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.15), hsl(var(--secondary) / 0.15));
+/* Child 2 (top-right) — exposed: top, top-right, bottom-right */
+.hexagon:nth-child(2)::before {
+  clip-path: polygon(26% 1.5%, 75% 0%, 100% 50%, 74% 98.5%, 26% 98.5%, 1% 50%);
+}
+
+/* Child 3 (bottom-right) — exposed: top-right, bottom-right, bottom */
+.hexagon:nth-child(3)::before {
+  clip-path: polygon(26% 1.5%, 74% 1.5%, 100% 50%, 75% 100%, 26% 98.5%, 1% 50%);
+}
+
+/* Child 4 (center) uses default — all edges shared */
+
+/* Child 5 (bottom) — exposed: bottom-right, bottom, bottom-left */
+.hexagon:nth-child(5)::before {
+  clip-path: polygon(26% 1.5%, 74% 1.5%, 99% 50%, 75% 100%, 25% 100%, 1% 50%);
+}
+
+/* Child 6 (bottom-left) — exposed: bottom, bottom-left, top-left */
+.hexagon:nth-child(6)::before {
+  clip-path: polygon(26% 1.5%, 74% 1.5%, 99% 50%, 74% 98.5%, 25% 100%, 0% 50%);
+}
+
+/* Child 7 (top-left) — exposed: top, bottom-left, top-left */
+.hexagon:nth-child(7)::before {
+  clip-path: polygon(25% 0%, 74% 1.5%, 99% 50%, 74% 98.5%, 26% 98.5%, 0% 50%);
+}
+
+.hexagon:hover {
+  filter: brightness(0.88);
+  z-index: 10;
+  transform: translate(-50%, -50%) scale(1.05);
 }
 
 .service-icon {
-  font-size: 3rem;
-  opacity: 0.15;
+  font-size: 6.5rem;
+  opacity: 0.30;
+  color: rgba(0, 0, 0, 0.7);
   position: absolute;
-  top: 35%;
+  top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(-15deg);
   z-index: 0;
   transition: all var(--transition-duration) var(--transition-timing);
 }
@@ -760,12 +793,12 @@ body {
   z-index: 1;
   text-align: center;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.25rem;
   line-height: 1.2;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: pre-line;
-  margin-top: 1.2rem;
+  margin-top: 0;
   text-shadow:
     0 0 10px rgba(255, 255, 255, 0.7),
     0 0 20px rgba(255, 255, 255, 0.5),
@@ -783,8 +816,8 @@ body {
 }
 
 .hexagon:hover .service-icon {
-  opacity: 0.3;
-  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 0.18;
+  transform: translate(-50%, -50%) rotate(-15deg) scale(1.05);
 }
 
 .hexagon:hover .service-name {
@@ -793,129 +826,127 @@ body {
 
 /* Service-specific backgrounds */
 .service-ios {
-  background: linear-gradient(135deg, hsl(200 90% 95%), hsl(200 85% 90%));
-  border-color: hsl(200 85% 85%);
+  background: linear-gradient(135deg, hsl(205 100% 72%), hsl(215 100% 60%));
+  border-color: hsl(210 95% 55%);
 }
 
 .service-ios .service-name {
-  color: hsl(200 90% 20%);
+  color: hsl(210 100% 10%);
 }
 
 .dark .service-ios {
-  background: linear-gradient(135deg, hsl(200 85% 15%), hsl(200 80% 10%));
-  border-color: hsl(200 80% 25%);
+  background: linear-gradient(135deg, hsl(205 95% 30%), hsl(215 90% 22%));
+  border-color: hsl(210 90% 40%);
 }
 
 .dark .service-ios .service-name {
-  color: hsl(200 90% 90%);
+  color: hsl(205 100% 92%);
 }
 
 .service-android {
-  background: linear-gradient(135deg, hsl(120 60% 95%), hsl(120 55% 90%));
-  border-color: hsl(120 55% 85%);
+  background: linear-gradient(135deg, hsl(135 80% 68%), hsl(140 75% 55%));
+  border-color: hsl(135 70% 50%);
 }
 
 .service-android .service-name {
-  color: hsl(120 60% 20%);
+  color: hsl(135 85% 10%);
 }
 
 .dark .service-android {
-  background: linear-gradient(135deg, hsl(120 55% 15%), hsl(120 50% 10%));
-  border-color: hsl(120 50% 25%);
+  background: linear-gradient(135deg, hsl(135 75% 28%), hsl(140 70% 20%));
+  border-color: hsl(135 65% 38%);
 }
 
 .dark .service-android .service-name {
-  color: hsl(120 60% 90%);
+  color: hsl(135 80% 90%);
 }
 
 .service-tvos {
-  background: linear-gradient(135deg, hsl(0 0% 95%), hsl(0 0% 90%));
-  border-color: hsl(0 0% 85%);
+  background: linear-gradient(135deg, hsl(225 50% 78%), hsl(230 45% 65%));
+  border-color: hsl(225 40% 58%);
 }
 
 .service-tvos .service-name {
-  color: hsl(0 0% 20%);
+  color: hsl(225 50% 12%);
 }
 
 .dark .service-tvos {
-  background: linear-gradient(135deg, hsl(0 0% 15%), hsl(0 0% 10%));
-  border-color: hsl(0 0% 25%);
+  background: linear-gradient(135deg, hsl(225 40% 28%), hsl(230 35% 20%));
+  border-color: hsl(225 35% 38%);
 }
 
 .dark .service-tvos .service-name {
-  color: hsl(0 0% 90%);
+  color: hsl(225 50% 92%);
 }
 
 .service-react {
-  background: linear-gradient(135deg, hsl(193 95% 95%), hsl(193 90% 90%));
-  border-color: hsl(193 90% 85%);
+  background: linear-gradient(135deg, hsl(193 100% 70%), hsl(200 100% 58%));
+  border-color: hsl(195 95% 52%);
 }
 
 .service-react .service-name {
-  color: hsl(193 95% 25%);
+  color: hsl(200 100% 10%);
 }
 
 .dark .service-react {
-  background: linear-gradient(135deg, hsl(193 90% 15%), hsl(193 85% 10%));
-  border-color: hsl(193 85% 25%);
+  background: linear-gradient(135deg, hsl(193 95% 30%), hsl(200 90% 22%));
+  border-color: hsl(195 90% 40%);
 }
 
 .dark .service-react .service-name {
-  color: hsl(193 95% 90%);
+  color: hsl(193 100% 92%);
 }
 
 .service-ai {
-  background: linear-gradient(135deg, hsl(280 70% 95%), hsl(280 65% 90%));
-  border-color: hsl(280 65% 85%);
+  background: linear-gradient(135deg, hsl(270 90% 75%), hsl(280 85% 62%));
+  border-color: hsl(275 80% 55%);
 }
 
 .service-ai .service-name {
-  color: hsl(280 70% 25%);
+  color: hsl(280 90% 12%);
 }
 
 .dark .service-ai {
-  background: linear-gradient(135deg, hsl(280 65% 15%), hsl(280 60% 10%));
-  border-color: hsl(280 60% 25%);
+  background: linear-gradient(135deg, hsl(270 80% 30%), hsl(280 75% 22%));
+  border-color: hsl(275 70% 40%);
 }
 
 .dark .service-ai .service-name {
-  color: hsl(280 70% 90%);
+  color: hsl(270 90% 92%);
 }
 
 .service-blockchain {
-  background: linear-gradient(135deg, hsl(45 90% 95%), hsl(45 85% 90%));
-  border-color: hsl(45 85% 85%);
+  background: linear-gradient(135deg, hsl(42 100% 68%), hsl(36 100% 56%));
+  border-color: hsl(40 95% 50%);
 }
 
 .service-blockchain .service-name {
-  color: hsl(45 90% 20%);
+  color: hsl(38 100% 10%);
 }
 
 .dark .service-blockchain {
-  background: linear-gradient(135deg, hsl(45 85% 15%), hsl(45 80% 10%));
-  border-color: hsl(45 80% 25%);
+  background: linear-gradient(135deg, hsl(42 90% 30%), hsl(36 85% 22%));
+  border-color: hsl(40 85% 40%);
 }
 
 .dark .service-blockchain .service-name {
-  color: hsl(45 90% 90%);
+  color: hsl(42 100% 92%);
 }
 
 .service-consultation {
-  background: linear-gradient(135deg, hsl(30 80% 95%), hsl(30 75% 90%));
-  border-color: hsl(30 75% 85%);
+  background: var(--gradient-primary);
 }
 
 .service-consultation .service-name {
-  color: hsl(30 80% 25%);
+  color: white;
 }
 
 .dark .service-consultation {
-  background: linear-gradient(135deg, hsl(30 75% 15%), hsl(30 70% 10%));
-  border-color: hsl(30 70% 25%);
+  background: var(--gradient-primary);
 }
 
 .dark .service-consultation .service-name {
-  color: hsl(30 80% 90%);
+  color: white;
 }
 
 
@@ -1320,36 +1351,36 @@ button[type="submit"]:active {
 /* Responsive Hexagons */
 @media screen and (max-width: 768px) {
   .honeycomb {
-    width: 350px;
-    height: 350px;
+    width: 420px;
+    height: 420px;
   }
 
   .honeycomb-container {
-    height: 400px;
+    height: 480px;
   }
 
   .hexagon {
-    width: 118px;
-    height: 102px;
+    width: 142px;
+    height: 123px;
     font-size: 0.85rem;
   }
 
   /* Adjust positions for tablet */
   .hexagon:nth-child(1) {
-    top: calc(50% - 102px);
+    top: calc(50% - 122px);
     left: 50%;
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(2) {
-    top: calc(50% - 51px);
-    left: calc(50% + 88.5px);
+    top: calc(50% - 61px);
+    left: calc(50% + 106.5px);
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(3) {
-    top: calc(50% + 51px);
-    left: calc(50% + 88.5px);
+    top: calc(50% + 61px);
+    left: calc(50% + 106.5px);
     transform: translate(-50%, -50%);
   }
 
@@ -1360,75 +1391,75 @@ button[type="submit"]:active {
   }
 
   .hexagon:nth-child(5) {
-    top: calc(50% + 102px);
+    top: calc(50% + 122px);
     left: 50%;
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(6) {
-    top: calc(50% + 51px);
-    left: calc(50% - 88.5px);
+    top: calc(50% + 61px);
+    left: calc(50% - 106.5px);
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(7) {
-    top: calc(50% - 51px);
-    left: calc(50% - 88.5px);
+    top: calc(50% - 61px);
+    left: calc(50% - 106.5px);
     transform: translate(-50%, -50%);
   }
 
   .hexagon.center-hex {
-    width: 118px;
-    height: 102px;
+    width: 142px;
+    height: 123px;
     font-size: 0.85rem;
   }
 
   .hexagon.center-hex .service-icon {
-    font-size: 2.4rem;
+    font-size: 5.5rem;
   }
 
   .service-icon {
-    font-size: 2.4rem;
+    font-size: 5rem;
   }
 
   .service-name {
-    font-size: 0.8rem;
-    margin-top: 1rem;
+    font-size: 1rem;
+    margin-top: 0;
   }
 }
 
 @media screen and (max-width: 480px) {
   .honeycomb {
-    width: 280px;
-    height: 280px;
+    width: 336px;
+    height: 336px;
   }
 
   .honeycomb-container {
-    height: 320px;
+    height: 384px;
   }
 
   .hexagon {
-    width: 91px;
-    height: 79px;
+    width: 109px;
+    height: 95px;
     font-size: 0.7rem;
   }
 
   /* Adjust positions for mobile */
   .hexagon:nth-child(1) {
-    top: calc(50% - 79px);
+    top: calc(50% - 94px);
     left: 50%;
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(2) {
-    top: calc(50% - 39.5px);
-    left: calc(50% + 68.25px);
+    top: calc(50% - 47px);
+    left: calc(50% + 81.75px);
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(3) {
-    top: calc(50% + 39.5px);
-    left: calc(50% + 68.25px);
+    top: calc(50% + 47px);
+    left: calc(50% + 81.75px);
     transform: translate(-50%, -50%);
   }
 
@@ -1439,31 +1470,31 @@ button[type="submit"]:active {
   }
 
   .hexagon:nth-child(5) {
-    top: calc(50% + 79px);
+    top: calc(50% + 94px);
     left: 50%;
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(6) {
-    top: calc(50% + 39.5px);
-    left: calc(50% - 68.25px);
+    top: calc(50% + 47px);
+    left: calc(50% - 81.75px);
     transform: translate(-50%, -50%);
   }
 
   .hexagon:nth-child(7) {
-    top: calc(50% - 39.5px);
-    left: calc(50% - 68.25px);
+    top: calc(50% - 47px);
+    left: calc(50% - 81.75px);
     transform: translate(-50%, -50%);
   }
 
   .hexagon.center-hex {
-    width: 91px;
-    height: 79px;
+    width: 109px;
+    height: 95px;
     font-size: 0.7rem;
   }
 
   .hexagon.center-hex .service-icon {
-    font-size: 1.8rem;
+    font-size: 4rem;
   }
 
   .hexagon:hover {
@@ -1475,13 +1506,13 @@ button[type="submit"]:active {
   }
 
   .service-icon {
-    font-size: 1.8rem;
-    top: 38%;
+    font-size: 3.5rem;
+    top: 50%;
   }
 
   .service-name {
-    font-size: 0.65rem;
-    margin-top: 0.7rem;
+    font-size: 0.8rem;
+    margin-top: 0;
     line-height: 1.1;
   }
 }

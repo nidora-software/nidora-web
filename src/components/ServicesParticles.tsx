@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import Particles, { initParticlesEngine } from '@tsparticles/react';
 import { loadSlim } from '@tsparticles/slim';
 import type { Container, ISourceOptions } from '@tsparticles/engine';
@@ -7,6 +7,8 @@ import { useTheme } from './ThemeContext';
 const ServicesParticles: React.FC = () => {
   const { theme } = useTheme();
   const [init, setInit] = useState(false);
+  const containerRef = useRef<Container | undefined>(undefined);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -16,9 +18,29 @@ const ServicesParticles: React.FC = () => {
     });
   }, []);
 
-  const particlesLoaded = async (container?: Container) => {
-    console.log('Services particles loaded', container);
-  };
+  // Pause particles when section is off-screen
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || !containerRef.current) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          containerRef.current?.play();
+        } else {
+          containerRef.current?.pause();
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [init]);
+
+  const particlesLoaded = useCallback(async (container?: Container) => {
+    containerRef.current = container;
+  }, []);
 
   const particlesOptions: ISourceOptions = useMemo(() => ({
     fullScreen: false,
@@ -27,26 +49,19 @@ const ServicesParticles: React.FC = () => {
         value: 'transparent',
       },
     },
-    fpsLimit: 60,
+    fpsLimit: 30,
     interactivity: {
       events: {
-        onClick: {
-          enable: true,
-          mode: 'push',
-        },
         onHover: {
           enable: true,
           mode: 'grab',
         },
       },
       modes: {
-        push: {
-          quantity: 4,
-        },
         grab: {
-          distance: 150,
+          distance: 120,
           links: {
-            opacity: 0.5,
+            opacity: 0.3,
             color: theme === 'dark' ? '#ffffff' : '#000000',
           },
         },
@@ -57,11 +72,7 @@ const ServicesParticles: React.FC = () => {
         value: theme === 'dark' ? '#ffffff' : '#000000',
       },
       links: {
-        color: theme === 'dark' ? '#ffffff' : '#000000',
-        distance: 150,
         enable: false,
-        opacity: 0.05,
-        width: 1,
       },
       move: {
         direction: 'none',
@@ -70,56 +81,24 @@ const ServicesParticles: React.FC = () => {
           default: 'out',
         },
         random: false,
-        speed: 1,
+        speed: 0.6,
         straight: false,
-        attract: {
-          enable: true,
-          rotateX: 600,
-          rotateY: 1200,
-        },
       },
       number: {
         density: {
           enable: true,
-          area: 400,
+          area: 600,
         },
-        value: 150,
+        value: 50,
       },
       opacity: {
-        value: { min: 0.1, max: 0.4 },
-        animation: {
-          enable: true,
-          speed: 1,
-          minimumValue: 0.05,
-          sync: false,
-        },
+        value: { min: 0.1, max: 0.35 },
       },
       shape: {
-        type: ['circle', 'triangle', 'polygon'],
-        options: {
-          polygon: {
-            sides: 5,
-          },
-        },
+        type: 'circle',
       },
       size: {
         value: { min: 0.5, max: 2 },
-        animation: {
-          enable: true,
-          speed: 3,
-          minimumValue: 0.3,
-          sync: false,
-        },
-      },
-      rotate: {
-        value: 0,
-        random: true,
-        direction: 'clockwise',
-        animation: {
-          enable: true,
-          speed: 5,
-          sync: false,
-        },
       },
     },
     detectRetina: true,
@@ -127,12 +106,14 @@ const ServicesParticles: React.FC = () => {
 
   if (init) {
     return (
-      <Particles
-        id="services-particles"
-        className="services-particles"
-        particlesLoaded={particlesLoaded}
-        options={particlesOptions}
-      />
+      <div ref={wrapperRef} style={{ position: 'absolute', inset: 0 }}>
+        <Particles
+          id="services-particles"
+          className="services-particles"
+          particlesLoaded={particlesLoaded}
+          options={particlesOptions}
+        />
+      </div>
     );
   }
 
