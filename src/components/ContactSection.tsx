@@ -90,7 +90,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
             <div className="contact-map-wrapper">
               <iframe
                 title="Nidora Office Location"
-                src="https://maps.google.com/maps?q=38.3167507,26.6550762&z=16&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d942.5228628560977!2d26.65491814495326!3d38.31669251909279!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14bb91b5f9270345%3A0xb1759e5ce7998179!2sBili%C5%9Fim%20Vadisi%20%C4%B0zmir!5e0!3m2!1sen!2sus!4v1771608481048!5m2!1sen!2sus"
                 width="100%"
                 height="100%"
                 style={{ border: 0, borderRadius: "calc(var(--radius) - 2px)" }}
@@ -115,8 +115,8 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
               <p>
-                Gülbahçe Mah. İçmeler Cad. No: 14/1, İç Kapı No: B05, Bilişim
-                Vadisi, Urla / İzmir
+                İzmir Teknoloji Üssü, Gülbahçe, İçmeler Caddesi, 35433
+                Urla/İzmir, Türkiye
               </p>
             </div>
           </div>
