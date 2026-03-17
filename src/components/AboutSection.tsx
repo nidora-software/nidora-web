@@ -1,27 +1,17 @@
 /* AboutSection.tsx */
 import React from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const AboutSection: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="section">
       <div className="section-content">
-        <h2>About Us</h2>
-        <p>
-          Nidora Software is a passionate team of experienced developers, designers, and innovators 
-          dedicated to crafting exceptional digital experiences. Founded with a vision to bridge the 
-          gap between technology and business success, we specialize in creating custom software 
-          solutions that drive growth and efficiency.
-        </p>
-        <p>
-          With expertise spanning mobile development, web applications, AI integration, and blockchain 
-          technology, we bring a comprehensive approach to every project. Our commitment to quality, 
-          innovation, and client satisfaction has made us a trusted partner for businesses of all sizes.
-        </p>
-        <p>
-          At Nidora, we don't just build software – we build lasting partnerships and solutions that 
-          evolve with your business needs. Let us help you navigate the digital transformation journey 
-          with confidence and expertise.
-        </p>
+        <h2>{t.about.heading}</h2>
+        <p>{t.about.p1}</p>
+        <p>{t.about.p2}</p>
+        <p>{t.about.p3}</p>
       </div>
     </section>
   );

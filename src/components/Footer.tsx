@@ -1,16 +1,24 @@
 /* Footer.tsx */
 import React from 'react';
+import { useLanguage, Language } from '../i18n/LanguageContext';
 
 const Footer: React.FC = () => {
+  const { language, setLanguage, t } = useLanguage();
+
+  const languages: { code: Language; label: string }[] = [
+    { code: 'en', label: 'EN' },
+    { code: 'tr', label: 'TR' },
+  ];
+
   return (
     <footer className="footer">
       <div className="footer-pattern"></div>
       <div className="footer-content">
         <p>
-          <strong>Nidora Software</strong>
+          <strong>{t.footer.companyName}</strong>
         </p>
         <p>
-          Transforming ideas into powerful digital solutions
+          {t.footer.tagline}
         </p>
         <div className="footer-social-links">
           <a href="https://www.linkedin.com/company/nidora" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
@@ -24,8 +32,21 @@ const Footer: React.FC = () => {
             </svg>
           </a>
         </div>
+        <div className="language-switcher">
+          {languages.map((lang, index) => (
+            <React.Fragment key={lang.code}>
+              <button
+                className={`language-btn ${language === lang.code ? 'active' : ''}`}
+                onClick={() => setLanguage(lang.code)}
+              >
+                {lang.label}
+              </button>
+              {index < languages.length - 1 && <span className="language-separator">|</span>}
+            </React.Fragment>
+          ))}
+        </div>
         <div className="copyright">
-          <p>&copy; {new Date().getFullYear()} Nidora Software. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {t.footer.copyright}</p>
         </div>
       </div>
     </footer>

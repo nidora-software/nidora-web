@@ -4,10 +4,12 @@ import logo from "../assets/images/logo.png";
 import TypingAnimation from "./TypingAnimation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { useLanguage } from "../i18n/LanguageContext";
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const { t } = useLanguage();
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -58,19 +60,19 @@ const Navbar: React.FC = () => {
           <div className="nav-actions">
             <ul className="nav-links">
               <li>
-                <a href="#home" onClick={scrollToTop}>Home</a>
+                <a href="#home" onClick={scrollToTop}>{t.nav.home}</a>
               </li>
               <li>
-                <a href="#about">About</a>
+                <a href="#about">{t.nav.about}</a>
               </li>
               <li>
-                <a href="#services">Services</a>
+                <a href="#services">{t.nav.services}</a>
               </li>
               <li>
-                <a href="#references">References</a>
+                <a href="#references">{t.nav.references}</a>
               </li>
               <li>
-                <a href="#contact">Contact</a>
+                <a href="#contact">{t.nav.contact}</a>
               </li>
             </ul>
             <button
@@ -89,19 +91,19 @@ const Navbar: React.FC = () => {
       <div className={`mobile-menu-overlay ${isMobileMenuOpen ? "open" : ""}`}>
         <ul className="mobile-nav-links">
           <li>
-            <a href="#home" onClick={scrollToTop}>Home</a>
+            <a href="#home" onClick={scrollToTop}>{t.nav.home}</a>
           </li>
           <li>
-            <a href="#about" onClick={handleNavClick}>About</a>
+            <a href="#about" onClick={handleNavClick}>{t.nav.about}</a>
           </li>
           <li>
-            <a href="#services" onClick={handleNavClick}>Services</a>
+            <a href="#services" onClick={handleNavClick}>{t.nav.services}</a>
           </li>
           <li>
-            <a href="#references" onClick={handleNavClick}>References</a>
+            <a href="#references" onClick={handleNavClick}>{t.nav.references}</a>
           </li>
           <li>
-            <a href="#contact" onClick={handleNavClick}>Contact</a>
+            <a href="#contact" onClick={handleNavClick}>{t.nav.contact}</a>
           </li>
         </ul>
       </div>

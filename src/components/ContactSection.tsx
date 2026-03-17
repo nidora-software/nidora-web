@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { collection, addDoc, Firestore } from "firebase/firestore";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface ContactFormProps {
   db: Firestore;
@@ -20,6 +21,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
   });
   const [captchaVerified, setCaptchaVerified] = useState<boolean>(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const { t } = useLanguage();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -66,7 +68,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
           timestamp: ts,
         });
 
-        alert("Message sent successfully!");
+        alert(t.contact.successAlert);
         setFormData({ name: "", email: "", message: "" });
         setCaptchaVerified(false);
         if (recaptchaRef.current) {
@@ -74,22 +76,22 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
         }
       } catch (error) {
         console.error("Error sending message: ", error);
-        alert("Failed to send message. Please try again later.");
+        alert(t.contact.errorAlert);
       }
     } else {
-      alert("Please verify that you are not a robot.");
+      alert(t.contact.captchaAlert);
     }
   };
 
   return (
     <section id="contact" className="section">
       <div className="section-content">
-        <h2>Contact</h2>
+        <h2>{t.contact.heading}</h2>
         <div className="contact-columns">
           <div className="contact-map-column">
             <div className="contact-map-wrapper">
               <iframe
-                title="Nidora Office Location"
+                title={t.contact.mapTitle}
                 src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d942.5228628560977!2d26.65491814495326!3d38.31669251909279!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14bb91b5f9270345%3A0xb1759e5ce7998179!2sBili%C5%9Fim%20Vadisi%20%C4%B0zmir!5e0!3m2!1sen!2sus!4v1771608481048!5m2!1sen!2sus"
                 width="100%"
                 height="100%"
@@ -114,10 +116,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <p>
-                İzmir Teknoloji Üssü, Gülbahçe, İçmeler Caddesi, 35433
-                Urla/İzmir, Türkiye
-              </p>
+              <p>{t.contact.address}</p>
             </div>
           </div>
           <div className="contact-form-column">
@@ -127,7 +126,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
                   type="text"
                   id="name"
                   name="name"
-                  placeholder="Name"
+                  placeholder={t.contact.name}
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -138,7 +137,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
                   type="email"
                   id="email"
                   name="email"
-                  placeholder="Email"
+                  placeholder={t.contact.email}
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -148,7 +147,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
                 <textarea
                   id="message"
                   name="message"
-                  placeholder="Message"
+                  placeholder={t.contact.message}
                   value={formData.message}
                   onChange={handleChange}
                   rows={6}
@@ -161,7 +160,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ db }) => {
                 onChange={handleCaptchaChange}
                 className="g-recaptcha"
               />
-              <button type="submit">Send Message</button>
+              <button type="submit">{t.contact.send}</button>
             </form>
           </div>
         </div>

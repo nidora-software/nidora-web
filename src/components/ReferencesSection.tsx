@@ -3,29 +3,32 @@ import aptapLogo from '../assets/images/aptap.png';
 import devsfieldLogo from '../assets/images/devsfield.png';
 import daikinLogo from '../assets/images/daikin.png';
 import hubxLogo from '../assets/images/hubx.svg';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const ReferencesSection: React.FC = () => {
+  const { t } = useLanguage();
+
   const references = [
-    { 
-      name: 'Devsfield', 
+    {
+      name: 'Devsfield',
       className: 'reference-devsfield',
       logo: devsfieldLogo,
       url: 'https://devsfield.com'
     },
-    { 
-      name: 'ApTap', 
+    {
+      name: 'ApTap',
       className: 'reference-aptap',
       logo: aptapLogo,
       url: 'https://aptap.co.uk'
     },
-    { 
-      name: 'Daikin', 
+    {
+      name: 'Daikin',
       className: 'reference-daikin',
       logo: daikinLogo,
       url: 'https://www.daikin.com'
     },
-    { 
-      name: 'HubX', 
+    {
+      name: 'HubX',
       className: 'reference-hubx',
       logo: hubxLogo,
       url: 'https://hubx.co'
@@ -35,14 +38,14 @@ const ReferencesSection: React.FC = () => {
   return (
     <section id="references" className="section references-section">
       <div className="section-content">
-        <h2>References</h2>
+        <h2>{t.references.heading}</h2>
         <div className="references-grid">
           {references.map((reference, index) => (
             reference.url ? (
-              <a 
-                key={index} 
-                href={reference.url} 
-                target="_blank" 
+              <a
+                key={index}
+                href={reference.url}
+                target="_blank"
                 rel="noopener noreferrer"
                 className={`reference-card ${reference.className}`}
               >
