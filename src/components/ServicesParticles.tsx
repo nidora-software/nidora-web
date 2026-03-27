@@ -42,6 +42,8 @@ const ServicesParticles: React.FC = () => {
     containerRef.current = container;
   }, []);
 
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
   const particlesOptions: ISourceOptions = useMemo(() => ({
     fullScreen: false,
     background: {
@@ -53,7 +55,7 @@ const ServicesParticles: React.FC = () => {
     interactivity: {
       events: {
         onHover: {
-          enable: true,
+          enable: !isMobile,
           mode: 'grab',
         },
       },
@@ -87,9 +89,9 @@ const ServicesParticles: React.FC = () => {
       number: {
         density: {
           enable: true,
-          area: 600,
+          area: isMobile ? 1200 : 800,
         },
-        value: 50,
+        value: isMobile ? 20 : 35,
       },
       opacity: {
         value: { min: 0.1, max: 0.35 },
@@ -102,7 +104,7 @@ const ServicesParticles: React.FC = () => {
       },
     },
     detectRetina: true,
-  }), [theme]);
+  }), [theme, isMobile]);
 
   if (init) {
     return (

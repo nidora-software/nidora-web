@@ -1,40 +1,15 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import HomeSection from './components/HomeSection';
-import AboutSection from './components/AboutSection';
-import ServicesSection from './components/ServicesSection';
-import ReferencesSection from './components/ReferencesSection';
-import ContactSection from './components/ContactSection';
-import Footer from './components/Footer';
-import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
 
-// Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyCUv_XddKMRThA_8NZcowIrNp2c_s146oE",
-  authDomain: "nidora-web.firebaseapp.com",
-  projectId: "nidora-web",
-  storageBucket: "nidora-web.appspot.com",
-  messagingSenderId: "333137468007",
-  appId: "1:333137468007:web:95a29f22c95d15d4b812c2",
-  measurementId: "G-JKX9RDE3D6"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const AboutSection = lazy(() => import('./components/AboutSection'));
+const ServicesSection = lazy(() => import('./components/ServicesSection'));
+const ReferencesSection = lazy(() => import('./components/ReferencesSection'));
+const ContactSection = lazy(() => import('./components/ContactSection'));
+const Footer = lazy(() => import('./components/Footer'));
 
 function App() {
-  // Sign in anonymously when the app loads
   React.useEffect(() => {
-
-    signInAnonymously(auth)
-      .catch((error) => {
-        console.error("Authentication failed:", error);
-      });
-
     // Function to handle the scrolling when a hash is detected
     const handleHashChange = () => {
       const hash = window.location.hash;
@@ -72,12 +47,16 @@ function App() {
       <Navbar />
       <div className="content">
         <HomeSection />
-        <AboutSection />
-        <ServicesSection />
-        <ReferencesSection />
-        <ContactSection db={db} />
+        <Suspense fallback={null}>
+          <AboutSection />
+          <ServicesSection />
+          <ReferencesSection />
+          <ContactSection />
+        </Suspense>
       </div>
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
     </div>
   );
 }

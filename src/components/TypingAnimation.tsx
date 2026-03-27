@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useRef, useCallback } from 'react';
 
 interface TypingAnimationProps {
   text: string;
@@ -7,7 +7,7 @@ interface TypingAnimationProps {
 }
 
 const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) => {
-  const [displayedText, setDisplayedText] = useState<string>('');
+  const spanRef = useRef<HTMLSpanElement>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const indexRef = useRef<number>(0);
   const isDeletingRef = useRef<boolean>(false);
@@ -40,6 +40,12 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) 
   }, [speed]);
 
   useEffect(() => {
+    const updateText = (value: string) => {
+      if (spanRef.current) {
+        spanRef.current.textContent = value || '\u00A0';
+      }
+    };
+
     const handleTyping = () => {
       const currentIndex = indexRef.current;
       const isDeleting = isDeletingRef.current;
@@ -47,7 +53,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) 
       if (!isDeleting && currentIndex < text.length) {
         const currentChar = text[currentIndex];
         const prevChar = currentIndex > 0 ? text[currentIndex - 1] : '';
-        setDisplayedText(text.slice(0, currentIndex + 1));
+        updateText(text.slice(0, currentIndex + 1));
         indexRef.current = currentIndex + 1;
         const nextSpeed = getTypingSpeed(currentChar, prevChar, false);
         timeoutRef.current = setTimeout(handleTyping, nextSpeed);
@@ -60,7 +66,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) 
 
       } else if (isDeleting && currentIndex > 0) {
         indexRef.current = currentIndex - 1;
-        setDisplayedText(text.slice(0, currentIndex - 1));
+        updateText(text.slice(0, currentIndex - 1));
         const nextSpeed = getTypingSpeed('', '', true);
         timeoutRef.current = setTimeout(handleTyping, nextSpeed);
 
@@ -82,7 +88,7 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) 
   return (
     <div className='nidora-typing'>
       <h1 style={{ display: 'inline-flex', position: 'relative', alignItems: 'center' }}>
-        <span>{displayedText || '\u00A0'}</span>
+        <span ref={spanRef}>{'\u00A0'}</span>
         <div className="custom-caret" style={{ position: 'relative', marginLeft: '2px' }} />
       </h1>
     </div>
