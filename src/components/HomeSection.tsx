@@ -8,7 +8,7 @@ const HomeSection: React.FC = () => {
   return (
     <section id="home" className="section">
       <video className="home-video-bg" autoPlay muted loop playsInline>
-        <source src={require("../assets/videos/bg.mp4")} type="video/mp4" />
+        <source src="/videos/bg.mp4" type="video/mp4" />
       </video>
       <div className="home-overlay"></div>
       <div className="section-content">

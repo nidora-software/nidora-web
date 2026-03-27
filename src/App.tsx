@@ -31,9 +31,6 @@ function App() {
   React.useEffect(() => {
 
     signInAnonymously(auth)
-      .then(() => {
-        console.log("User signed in anonymously");
-      })
       .catch((error) => {
         console.error("Authentication failed:", error);
       });
