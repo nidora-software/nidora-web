@@ -8,6 +8,7 @@ import sglangLogo from "../assets/images/tech/sglang.png";
 import pytorchLogo from "../assets/images/tech/pytorch.svg";
 import runpodLogo from "../assets/images/tech/runpod.svg";
 import vastLogo from "../assets/images/tech/vast.svg";
+import huggingfaceLogo from "../assets/images/tech/huggingface.svg";
 import pythonLogo from "../assets/images/tech/python.svg";
 import nodejsLogo from "../assets/images/tech/nodejs.svg";
 import reactLogo from "../assets/images/tech/react.svg";
@@ -35,6 +36,9 @@ const technologies: Technology[] = [
   { slug: "flux", name: "FLUX" },
   { slug: "sglang", name: "SGLang", logo: sglangLogo, width: 600, height: 182 },
   { slug: "sageattention", name: "SageAttention" },
+  // Cropped to the wordmark: the emoji reads as a white blob once the strip
+  // flattens every logo to a single colour.
+  { slug: "huggingface", name: "Hugging Face", logo: huggingfaceLogo, width: 621, height: 100 },
   { slug: "pytorch", name: "PyTorch", logo: pytorchLogo, width: 200, height: 40 },
   { slug: "python", name: "Python", logo: pythonLogo, width: 389, height: 115 },
   { slug: "nvidia", name: "NVIDIA", logo: nvidiaLogo, width: 630, height: 118 },

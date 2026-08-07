@@ -456,7 +456,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.75) 100%);
   z-index: -1;
 }
 
@@ -518,7 +518,7 @@ body {
   list-style: none;
   /* Duration is tuned to the track width: ~25px per second, so adding logos
      lengthens the cycle instead of speeding the strip up. */
-  animation: tech-carousel-scroll 100s linear infinite;
+  animation: tech-carousel-scroll 112s linear infinite;
   will-change: transform;
 }
 
@@ -550,7 +550,7 @@ body {
    with descenders sit highest. */
 /* Heavy all-caps letterforms read larger than their measured height. */
 .tech-carousel-logo-nvidia {
-  height: 58%;
+  height: 52%;
 }
 
 .tech-carousel-logo-comfyui,
@@ -580,8 +580,12 @@ body {
   height: 94%;
 }
 
+.tech-carousel-logo-huggingface {
+  height: 68%;
+}
+
 .tech-carousel-logo-minimax {
-  height: 96%;
+  height: 108%;
 }
 
 .tech-carousel-name {
@@ -714,125 +718,82 @@ body {
   letter-spacing: -0.02em;
 }
 
+/* Services honeycomb
+   ------------------------------------------------------------------
+   A flat-top hex grid laid out from two custom properties per cell:
+   --hex-col counts 3/4 hex widths across, --hex-row counts half hex
+   heights down. Every position, size and colour derives from those,
+   so rings can be added without hand-placing anything. */
 .honeycomb-container {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: 540px;
   position: relative;
+  margin-top: 2.5rem;
 }
 
 .honeycomb {
+  --hex-w: 132px;
+  --hex-h: 114px;
   list-style: none;
   padding: 0;
   margin: 0;
   position: relative;
-  width: 480px;
-  height: 480px;
+  /* Two rings out: 4 hex widths across, 5 hex heights down. */
+  width: calc(var(--hex-w) * 4);
+  height: calc(var(--hex-h) * 5);
 }
 
 .hexagon {
-  width: 180px;
-  height: 156px;
+  --hex-col: 0;
+  --hex-row: 0;
+  --hex-hue: 268;
+  --hex-scale: 1;
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  font-size: 1rem;
-  font-weight: 500;
-  color: hsl(var(--foreground));
-  line-height: 1.2;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: default;
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-  background: linear-gradient(135deg, hsl(var(--muted) / 0.3), hsl(var(--muted) / 0.5));
-}
-
-/* Position hexagons in flower pattern around center */
-/* Center hexagon - Development */
-.hexagon:nth-child(4) {
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  width: var(--hex-w);
+  height: var(--hex-h);
+  margin: calc(var(--hex-h) / -2) 0 0 calc(var(--hex-w) / -2);
+  transform: translate(
+      calc(var(--hex-col) * 0.75 * var(--hex-w)),
+      calc(var(--hex-row) * 0.5 * var(--hex-h))
+    )
+    scale(var(--hex-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14%;
+  box-sizing: border-box;
+  color: hsl(var(--foreground));
+  line-height: 1.2;
+  cursor: default;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  background: linear-gradient(
+    135deg,
+    hsl(var(--hex-hue) 78% 82%),
+    hsl(calc(var(--hex-hue) + 14) 72% 71%)
+  );
+  transition: transform var(--transition-duration) var(--transition-timing),
+    filter var(--transition-duration) var(--transition-timing);
 }
 
-/* Top hexagon - iOS */
-.hexagon:nth-child(1) {
-  top: calc(50% - 155px);
-  left: 50%;
-  transform: translate(-50%, -50%);
+.dark .hexagon {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--hex-hue) 62% 26%),
+    hsl(calc(var(--hex-hue) + 14) 58% 17%)
+  );
 }
 
-/* Top-right hexagon - Android */
-.hexagon:nth-child(2) {
-  top: calc(50% - 77.5px);
-  left: calc(50% + 135px);
-  transform: translate(-50%, -50%);
-}
-
-/* Bottom-right hexagon - tvOS */
-.hexagon:nth-child(3) {
-  top: calc(50% + 77.5px);
-  left: calc(50% + 135px);
-  transform: translate(-50%, -50%);
-}
-
-/* Bottom hexagon - React */
-.hexagon:nth-child(5) {
-  top: calc(50% + 155px);
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-/* Bottom-left hexagon - AI */
-.hexagon:nth-child(6) {
-  top: calc(50% + 77.5px);
-  left: calc(50% - 135px);
-  transform: translate(-50%, -50%);
-}
-
-/* Top-left hexagon - Blockchain */
-.hexagon:nth-child(7) {
-  top: calc(50% - 77.5px);
-  left: calc(50% - 135px);
-  transform: translate(-50%, -50%);
-}
-
-/* Style the center hexagon differently */
-.hexagon.center-hex {
-  width: 180px;
-  height: 156px;
-  font-size: 1rem;
-  font-weight: 700;
-  z-index: 2;
-  background: var(--gradient-primary);
-  box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
-}
-
-.hexagon.center-hex .service-icon {
-  font-size: 7rem;
-  opacity: 0.2;
-}
-
-.hexagon.center-hex:hover {
-  transform: translate(-50%, -50%) scale(1.05);
-  box-shadow: 0 0 30px hsl(var(--primary) / 0.3);
-  filter: brightness(0.9);
-}
-
-/* White border on shared/intersected edges */
+/* A uniform hairline inset on every cell, so the comb reads as tiled
+   rather than as overlapping shapes. */
 .hexagon::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: inherit;
-  /* Default: all edges inset (center hex — all 6 edges are shared) */
   clip-path: polygon(26% 1.5%, 74% 1.5%, 99% 50%, 74% 98.5%, 26% 98.5%, 1% 50%);
   z-index: -1;
 }
@@ -840,227 +801,171 @@ body {
 .hexagon::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: var(--gradient-primary);
   clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
   z-index: -2;
 }
 
-/* Outer hexagons: only inset on shared edges, flush on exposed edges */
-/* Child 1 (top) — exposed: top, top-right, top-left */
-.hexagon:nth-child(1)::before {
-  clip-path: polygon(25% 0%, 75% 0%, 99% 50%, 74% 98.5%, 26% 98.5%, 1% 50%);
-}
-
-/* Child 2 (top-right) — exposed: top, top-right, bottom-right */
-.hexagon:nth-child(2)::before {
-  clip-path: polygon(26% 1.5%, 75% 0%, 100% 50%, 74% 98.5%, 26% 98.5%, 1% 50%);
-}
-
-/* Child 3 (bottom-right) — exposed: top-right, bottom-right, bottom */
-.hexagon:nth-child(3)::before {
-  clip-path: polygon(26% 1.5%, 74% 1.5%, 100% 50%, 75% 100%, 26% 98.5%, 1% 50%);
-}
-
-/* Child 4 (center) uses default — all edges shared */
-
-/* Child 5 (bottom) — exposed: bottom-right, bottom, bottom-left */
-.hexagon:nth-child(5)::before {
-  clip-path: polygon(26% 1.5%, 74% 1.5%, 99% 50%, 75% 100%, 25% 100%, 1% 50%);
-}
-
-/* Child 6 (bottom-left) — exposed: bottom, bottom-left, top-left */
-.hexagon:nth-child(6)::before {
-  clip-path: polygon(26% 1.5%, 74% 1.5%, 99% 50%, 74% 98.5%, 25% 100%, 0% 50%);
-}
-
-/* Child 7 (top-left) — exposed: top, bottom-left, top-left */
-.hexagon:nth-child(7)::before {
-  clip-path: polygon(25% 0%, 74% 1.5%, 99% 50%, 74% 98.5%, 26% 98.5%, 0% 50%);
-}
-
 .hexagon:hover {
-  filter: brightness(0.88);
+  --hex-scale: 1.06;
+  filter: brightness(0.92);
   z-index: 10;
-  transform: translate(-50%, -50%) scale(1.05);
 }
 
+/* Ring 0 — the centre carries the brand gradient and the largest label. */
+.hexagon-ring-0 {
+  z-index: 3;
+  background: var(--gradient-primary);
+  box-shadow: 0 0 24px hsl(var(--primary) / 0.35);
+}
+
+.dark .hexagon-ring-0 {
+  background: var(--gradient-primary);
+}
+
+.hexagon-ring-0 .service-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: hsl(351 95% 11%);
+  text-shadow: 0 1px 0 hsl(43 96% 78% / 0.55);
+}
+
+.dark .hexagon-ring-0 .service-name {
+  /* The centre keeps the bright brand gradient in dark mode, so the ink stays
+     dark rather than flipping with the theme. */
+  color: hsl(351 95% 11%);
+  text-shadow: 0 1px 0 hsl(43 96% 78% / 0.5);
+}
+
+.hexagon-ring-0 .service-icon {
+  font-size: 5rem;
+  opacity: 0.22;
+}
+
+/* Ring 1 — the core offerings. */
+.hexagon-ring-1 {
+  z-index: 2;
+}
+
+.hexagon-ring-1 .service-name {
+  font-size: 0.95rem;
+}
+
+.hexagon-ring-1 .service-icon {
+  font-size: 3.2rem;
+}
+
+/* Ring 2 — the stack underneath, deliberately quieter. */
+.hexagon-ring-2 {
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    hsl(var(--hex-hue) 34% 89%),
+    hsl(calc(var(--hex-hue) + 14) 30% 82%)
+  );
+}
+
+.dark .hexagon-ring-2 {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--hex-hue) 28% 19%),
+    hsl(calc(var(--hex-hue) + 14) 24% 13%)
+  );
+}
+
+.hexagon-ring-2 .service-name {
+  font-size: 0.78rem;
+  color: hsl(var(--hex-hue) 70% 16%);
+}
+
+.hexagon-ring-2 .service-icon {
+  font-size: 2.2rem;
+  opacity: 0.22;
+}
+
+/* The icon is a watermark, so it sits low and out of the label's way instead of
+   directly behind it — that overlap is what made the text hard to read. */
 .service-icon {
-  font-size: 6.5rem;
-  opacity: 0.30;
-  color: rgba(0, 0, 0, 0.7);
+  font-size: 3.2rem;
+  opacity: 0.16;
+  color: rgba(0, 0, 0, 0.65);
   position: absolute;
-  top: 50%;
+  top: 76%;
   left: 50%;
-  transform: translate(-50%, -50%) rotate(-15deg);
+  transform: translate(-50%, -50%) rotate(-12deg);
   z-index: 0;
-  transition: all var(--transition-duration) var(--transition-timing);
+  pointer-events: none;
+  transition: opacity var(--transition-duration) var(--transition-timing);
+}
+
+.dark .service-icon {
+  color: rgba(255, 255, 255, 0.4);
+  opacity: 0.2;
 }
 
 .service-name {
   position: relative;
   z-index: 1;
   text-align: center;
-  font-weight: 600;
-  font-size: 1.25rem;
+  text-wrap: balance;
+  font-size: 0.9rem;
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  white-space: pre-line;
-  margin-top: 0;
-  text-shadow:
-    0 0 10px rgba(255, 255, 255, 0.7),
-    0 0 20px rgba(255, 255, 255, 0.5),
-    0 1px 2px rgba(0, 0, 0, 0.3);
-  mix-blend-mode: normal;
+  letter-spacing: 0.005em;
+  /* Sentence case: small uppercase type is markedly harder to read, and these
+     labels are two and three words long. */
+  color: hsl(var(--hex-hue) 90% 12%);
+  text-shadow: 0 1px 0 hsl(var(--hex-hue) 60% 92% / 0.5);
 }
 
-
 .dark .service-name {
-  text-shadow:
-    0 0 25px rgba(0, 0, 0, 0.9),
-    0 0 50px rgba(0, 0, 0, 0.8),
-    0 2px 4px rgba(255, 255, 255, 0.2),
-    0 1px 2px rgba(255, 255, 255, 0.3);
+  color: hsl(var(--hex-hue) 45% 96%);
+  text-shadow: 0 1px 2px hsl(var(--hex-hue) 60% 8% / 0.85);
 }
 
 .hexagon:hover .service-icon {
-  opacity: 0.18;
-  transform: translate(-50%, -50%) rotate(-15deg) scale(1.05);
+  opacity: 0.28;
 }
 
-.hexagon:hover .service-name {
+/* Outer-ring fallback for narrow screens; hidden wherever the comb fits. */
+.services-stack-list {
+  display: none;
+  list-style: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.75rem auto 0;
+  max-width: 560px;
+}
+
+.services-stack-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid hsl(var(--hex-hue) 45% 70% / 0.5);
+  border-radius: 999px;
+  background: hsl(var(--hex-hue) 45% 90% / 0.35);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: hsl(var(--foreground));
 }
 
-/* Service-specific backgrounds */
-.service-ios {
-  background: linear-gradient(135deg, hsl(205 100% 72%), hsl(215 100% 60%));
-  border-color: hsl(210 95% 55%);
+.services-stack-list svg {
+  font-size: 0.8rem;
+  color: hsl(var(--hex-hue) 60% 40%);
 }
 
-.service-ios .service-name {
-  color: hsl(210 100% 10%);
+.dark .services-stack-list li {
+  border-color: hsl(var(--hex-hue) 40% 40% / 0.55);
+  background: hsl(var(--hex-hue) 35% 20% / 0.45);
 }
 
-.dark .service-ios {
-  background: linear-gradient(135deg, hsl(205 95% 30%), hsl(215 90% 22%));
-  border-color: hsl(210 90% 40%);
+.dark .services-stack-list svg {
+  color: hsl(var(--hex-hue) 55% 70%);
 }
-
-.dark .service-ios .service-name {
-  color: hsl(205 100% 92%);
-}
-
-.service-android {
-  background: linear-gradient(135deg, hsl(135 80% 68%), hsl(140 75% 55%));
-  border-color: hsl(135 70% 50%);
-}
-
-.service-android .service-name {
-  color: hsl(135 85% 10%);
-}
-
-.dark .service-android {
-  background: linear-gradient(135deg, hsl(135 75% 28%), hsl(140 70% 20%));
-  border-color: hsl(135 65% 38%);
-}
-
-.dark .service-android .service-name {
-  color: hsl(135 80% 90%);
-}
-
-.service-tvos {
-  background: linear-gradient(135deg, hsl(225 50% 78%), hsl(230 45% 65%));
-  border-color: hsl(225 40% 58%);
-}
-
-.service-tvos .service-name {
-  color: hsl(225 50% 12%);
-}
-
-.dark .service-tvos {
-  background: linear-gradient(135deg, hsl(225 40% 28%), hsl(230 35% 20%));
-  border-color: hsl(225 35% 38%);
-}
-
-.dark .service-tvos .service-name {
-  color: hsl(225 50% 92%);
-}
-
-.service-react {
-  background: linear-gradient(135deg, hsl(193 100% 70%), hsl(200 100% 58%));
-  border-color: hsl(195 95% 52%);
-}
-
-.service-react .service-name {
-  color: hsl(200 100% 10%);
-}
-
-.dark .service-react {
-  background: linear-gradient(135deg, hsl(193 95% 30%), hsl(200 90% 22%));
-  border-color: hsl(195 90% 40%);
-}
-
-.dark .service-react .service-name {
-  color: hsl(193 100% 92%);
-}
-
-.service-ai {
-  background: linear-gradient(135deg, hsl(270 90% 75%), hsl(280 85% 62%));
-  border-color: hsl(275 80% 55%);
-}
-
-.service-ai .service-name {
-  color: hsl(280 90% 12%);
-}
-
-.dark .service-ai {
-  background: linear-gradient(135deg, hsl(270 80% 30%), hsl(280 75% 22%));
-  border-color: hsl(275 70% 40%);
-}
-
-.dark .service-ai .service-name {
-  color: hsl(270 90% 92%);
-}
-
-.service-blockchain {
-  background: linear-gradient(135deg, hsl(42 100% 68%), hsl(36 100% 56%));
-  border-color: hsl(40 95% 50%);
-}
-
-.service-blockchain .service-name {
-  color: hsl(38 100% 10%);
-}
-
-.dark .service-blockchain {
-  background: linear-gradient(135deg, hsl(42 90% 30%), hsl(36 85% 22%));
-  border-color: hsl(40 85% 40%);
-}
-
-.dark .service-blockchain .service-name {
-  color: hsl(42 100% 92%);
-}
-
-.service-consultation {
-  background: var(--gradient-primary);
-}
-
-.service-consultation .service-name {
-  color: white;
-}
-
-.dark .service-consultation {
-  background: var(--gradient-primary);
-}
-
-.dark .service-consultation .service-name {
-  color: white;
-}
-
 
 /* References Section */
 #references {
@@ -1458,172 +1363,69 @@ button[type="submit"]:active {
   box-shadow: 0 4px 12px rgba(255, 123, 0, 0.3);
 }
 
-/* Responsive Hexagons */
-@media screen and (max-width: 768px) {
+/* Responsive Hexagons — only the two size variables change per breakpoint. */
+@media screen and (max-width: 1024px) {
   .honeycomb {
-    width: 420px;
-    height: 420px;
-  }
-
-  .honeycomb-container {
-    height: 480px;
-  }
-
-  .hexagon {
-    width: 142px;
-    height: 123px;
-    font-size: 0.85rem;
-  }
-
-  /* Adjust positions for tablet */
-  .hexagon:nth-child(1) {
-    top: calc(50% - 122px);
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(2) {
-    top: calc(50% - 61px);
-    left: calc(50% + 106.5px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(3) {
-    top: calc(50% + 61px);
-    left: calc(50% + 106.5px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(4) {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(5) {
-    top: calc(50% + 122px);
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(6) {
-    top: calc(50% + 61px);
-    left: calc(50% - 106.5px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(7) {
-    top: calc(50% - 61px);
-    left: calc(50% - 106.5px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon.center-hex {
-    width: 142px;
-    height: 123px;
-    font-size: 0.85rem;
-  }
-
-  .hexagon.center-hex .service-icon {
-    font-size: 5.5rem;
-  }
-
-  .service-icon {
-    font-size: 5rem;
-  }
-
-  .service-name {
-    font-size: 1rem;
-    margin-top: 0;
+    --hex-w: 116px;
+    --hex-h: 100px;
   }
 }
 
+@media screen and (max-width: 768px) {
+  .honeycomb {
+    --hex-w: 100px;
+    --hex-h: 87px;
+  }
+
+  .hexagon-ring-0 .service-name {
+    font-size: 0.95rem;
+  }
+
+  .hexagon-ring-1 .service-name {
+    font-size: 0.8rem;
+  }
+
+  .hexagon-ring-2 .service-name {
+    font-size: 0.68rem;
+  }
+
+  .hexagon-ring-0 .service-icon {
+    font-size: 3.6rem;
+  }
+
+  .hexagon-ring-1 .service-icon {
+    font-size: 2.4rem;
+  }
+
+  .hexagon-ring-2 .service-icon {
+    font-size: 1.7rem;
+  }
+}
+
+/* Nineteen hexes cannot stay readable on a phone, so the outer ring drops out
+   of the comb and returns underneath it as a list. */
 @media screen and (max-width: 480px) {
   .honeycomb {
-    width: 336px;
-    height: 336px;
+    --hex-w: 112px;
+    --hex-h: 97px;
+    width: calc(var(--hex-w) * 2.5);
+    height: calc(var(--hex-h) * 3);
   }
 
-  .honeycomb-container {
-    height: 384px;
+  .hexagon-ring-2 {
+    display: none;
   }
 
-  .hexagon {
-    width: 109px;
-    height: 95px;
-    font-size: 0.7rem;
+  .hexagon-ring-0 .service-name {
+    font-size: 0.95rem;
   }
 
-  /* Adjust positions for mobile */
-  .hexagon:nth-child(1) {
-    top: calc(50% - 94px);
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(2) {
-    top: calc(50% - 47px);
-    left: calc(50% + 81.75px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(3) {
-    top: calc(50% + 47px);
-    left: calc(50% + 81.75px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(4) {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(5) {
-    top: calc(50% + 94px);
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(6) {
-    top: calc(50% + 47px);
-    left: calc(50% - 81.75px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon:nth-child(7) {
-    top: calc(50% - 47px);
-    left: calc(50% - 81.75px);
-    transform: translate(-50%, -50%);
-  }
-
-  .hexagon.center-hex {
-    width: 109px;
-    height: 95px;
-    font-size: 0.7rem;
-  }
-
-  .hexagon.center-hex .service-icon {
-    font-size: 4rem;
-  }
-
-  .hexagon:hover {
-    transform: translate(-50%, -50%) scale(1.05);
-  }
-
-  .hexagon.center-hex:hover {
-    transform: translate(-50%, -50%) scale(1.05);
-  }
-
-  .service-icon {
-    font-size: 3.5rem;
-    top: 50%;
-  }
-
-  .service-name {
+  .hexagon-ring-1 .service-name {
     font-size: 0.8rem;
-    margin-top: 0;
-    line-height: 1.1;
+  }
+
+  .services-stack-list {
+    display: flex;
   }
 }
 
@@ -1956,15 +1758,6 @@ html {
     display: flex;
   }
 
-  #services ul {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 500px;
-  }
-
-  #services ul li:nth-child(7) {
-    grid-column: 1 / -1;
-  }
-
   .services {
     padding: 20px 16px;
   }
@@ -2024,7 +1817,7 @@ html {
   }
 
   .tech-carousel-track {
-    animation-duration: 76s;
+    animation-duration: 85s;
   }
 
   .tech-carousel-item {
@@ -2167,12 +1960,7 @@ html {
 /* Disable hover effects on touch devices */
 @media (hover: none) and (pointer: coarse) {
   .hexagon:hover {
-    transform: translate(-50%, -50%) !important;
-    filter: brightness(1) !important;
-  }
-
-  .hexagon.center-hex:hover {
-    transform: translate(-50%, -50%) !important;
-    filter: brightness(1) !important;
+    --hex-scale: 1;
+    filter: none;
   }
 }
