@@ -1,74 +1,45 @@
 # nidora-web
 
-Nidora static website in React
+Nidora static website in React, built with [Vite](https://vite.dev/).
 
-## Getting Started with Create React App
+## Requirements
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- Node.js `^20.19.0 || >=22.12.0` — enforced by the `engines` field in [package.json](package.json); CI runs Node 22
+- npm
 
-### Available Scripts
+## Getting Started
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev
+```
 
-### `npm start`
+Open [http://localhost:3000](http://localhost:3000) to view the app. Changes are applied instantly via hot module replacement.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Available Scripts
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Script | Description |
+| --- | --- |
+| `npm run dev` (or `npm start`) | Start the Vite dev server on port 3000 with HMR. |
+| `npm run build` | Production build into `build/` (minified, hashed filenames). |
+| `npm run preview` | Serve the contents of `build/` locally to verify a production build. |
+| `npm run type-check` | Type-check the app and tooling configs with `tsc --build`. |
+| `npm run lint` | Lint with ESLint (flat config, typescript-eslint + react-hooks). |
 
-### `npm test`
+## Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [index.html](index.html) — Vite entry HTML (SEO/OG tags, structured data, theme bootstrap script)
+- [src/index.tsx](src/index.tsx) — React entry point
+- [src/components/](src/components/) — page sections and shared components
+- [src/i18n/](src/i18n/) — `en` / `tr` translations and language context
+- [src/styles/](src/styles/) — global stylesheet
+- [src/assets/](src/assets/) — images imported from code (hashed at build time)
+- [public/](public/) — files copied verbatim to the site root (`favicon.ico`, `manifest.json`, `robots.txt`, `sitemap.xml`, `logo.png`, `videos/bg.mp4`)
 
-### `npm run build`
+## Configuration
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Build and test configuration lives in [vite.config.ts](vite.config.ts). Static assets that must keep a stable URL belong in `public/` and are referenced with an absolute path (e.g. `/logo.png`); anything imported from `src/` is fingerprinted by the bundler.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Deployment
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Pushing to `main` runs [.github/workflows/workflow.yml](.github/workflows/workflow.yml), which type-checks, lints, builds, and deploys `build/` to S3 with a CloudFront invalidation.

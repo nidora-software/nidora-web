@@ -1,7 +1,7 @@
 {
   "short_name": "Nidora",
   "name": "Nidora Software",
-  "description": "Expert iOS, Android, Blockchain, and AI development services",
+  "description": "Visual AI engineering: inference pipelines, model and LoRA training, and visual large language models",
   "icons": [
     {
       "src": "favicon.ico",

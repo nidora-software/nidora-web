@@ -55,7 +55,7 @@ const Navbar: React.FC = () => {
         <div className="navbar-content">
           <div className="logo">
             <img src={logo} alt="logo" width={56} height={56} />
-            <TypingAnimation text="nidora.dev" caretInitialPosition={18} />
+            <TypingAnimation text="nidora.dev" />
           </div>
           <div className="nav-actions">
             <ul className="nav-links">

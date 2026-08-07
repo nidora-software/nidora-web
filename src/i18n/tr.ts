@@ -7,15 +7,16 @@ const tr = {
     contact: 'İletişim',
   },
   home: {
-    heading: 'Tasarla, Geliştir, Sun',
+    heading: 'Pikselleri zekâya dönüştür',
     description:
-      'İşletme ihtiyaçlarınıza özel, son teknolojiyle donatılmış yazılım çözümleri sunuyoruz. Fikirlerinizi uzman geliştirme ekibimizle gerçeğe dönüştürün.',
+      'Verimli çıkarım (inference) hatları kuruyor, modeller ve LoRA’lar eğitiyor, sınır (frontier) modelleri üretime alıyoruz — görsel büyük dil modellerinde derin uzmanlıkla.',
+    technologies: 'Kullandığımız teknolojiler',
   },
   about: {
     heading: 'Hakkımızda',
-    p1: 'Nidora Software, olağanüstü dijital deneyimler yaratmaya adanmış deneyimli geliştiriciler, tasarımcılar ve yenilikçilerden oluşan tutkulu bir ekiptir. Teknoloji ile iş dünyası başarısı arasındaki boşluğu kapatma vizyonuyla kurulan şirketimiz, büyümeyi ve verimliliği artıran özel yazılım çözümleri oluşturma konusunda uzmanlaşmıştır.',
-    p2: 'Mobil geliştirme, web uygulamaları, yapay zeka entegrasyonu ve blokzincir teknolojisini kapsayan uzmanlığımızla her projeye kapsamlı bir yaklaşım sunuyoruz. Kalite, yenilik ve müşteri memnuniyetine olan bağlılığımız, bizi her ölçekten işletme için güvenilir bir iş ortağı haline getirmiştir.',
-    p3: "Nidora'da sadece yazılım geliştirmiyoruz – işletme ihtiyaçlarınızla birlikte gelişen kalıcı ortaklıklar ve çözümler oluşturuyoruz. Dijital dönüşüm yolculuğunuzda güven ve uzmanlıkla size rehberlik etmemize izin verin.",
+    p1: 'Nidora Software, görsel büyük dil modelleri üzerine uzmanlaşmış bir yapay zeka mühendisliği ekibidir. Görüntü, video ve doküman anlama ürünlerinin arkasındaki modelleri tasarlıyor, eğitiyor ve servis ediyoruz — ilk veri kümesinden isteği yanıtlayan GPU’ya kadar.',
+    p2: 'İşimizin ölçüsü verim (throughput), gecikme ve istek başına maliyettir. Çıkarım hatlarını PyTorch, SGLang ve ComfyUI üzerinde kuruyor, SageAttention gibi çekirdeklerle her GPU’dan daha fazlasını alıyor ve RunPod ile Vast gibi sağlayıcılarda dağıtarak kapasiteyi talebin önünden gitmek yerine talebe göre ölçekliyoruz.',
+    p3: 'Açık ağırlıklı ve sınır modellerini ince ayarlıyor, göreve özel LoRA’lar eğitiyor ve bunları yalnızca kıyaslama testleriyle değil gerçek ürün metrikleriyle değerlendiriyoruz. Video üretim hattı, doküman anlayan bir VLM ya da hâlihazırda çalıştırdığınız sistemin daha hızlı ve düşük maliyetli hâli — hangisi olursa olsun prototipten üretime taşıyoruz.',
   },
   services: {
     heading: 'Hizmetler',
@@ -45,7 +46,7 @@ const tr = {
   },
   footer: {
     companyName: 'Nidora Software',
-    tagline: 'Fikirleri güçlü dijital çözümlere dönüştürüyoruz',
+    tagline: 'Üretim için mühendisliği yapılmış görsel yapay zeka',
     copyright: 'Nidora Software. Tüm hakları saklıdır.',
   },
 };

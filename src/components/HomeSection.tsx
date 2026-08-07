@@ -1,6 +1,7 @@
 /* HomeSection.tsx */
 import React, { useRef, useEffect } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
+import TechCarousel from "./TechCarousel";
 
 const HomeSection: React.FC = () => {
   const { t } = useLanguage();
@@ -35,6 +36,7 @@ const HomeSection: React.FC = () => {
         <h1>{t.home.heading}</h1>
         <p>{t.home.description}</p>
       </div>
+      <TechCarousel />
     </section>
   );
 };

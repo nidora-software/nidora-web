@@ -1,16 +1,26 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 interface TypingAnimationProps {
   text: string;
   speed?: number;
-  caretInitialPosition?: number;
 }
+
+/**
+ * `idle` covers the holds at both ends of the cycle — the caret only blinks
+ * there, exactly like a real editor: solid while keys are landing.
+ */
+type Phase = 'idle' | 'typing' | 'deleting';
+
+const START_DELAY = 1000;
+const HOLD_COMPLETE = 2000;
+const HOLD_EMPTY = 500;
 
 const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) => {
   const spanRef = useRef<HTMLSpanElement>(null);
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const indexRef = useRef<number>(0);
   const isDeletingRef = useRef<boolean>(false);
+  const [phase, setPhase] = useState<Phase>('idle');
 
   const getTypingSpeed = useCallback((char: string, prevChar: string, isDeleting: boolean): number => {
     let baseSpeed = speed + (Math.random() * 100 - 50);
@@ -40,11 +50,19 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) 
   }, [speed]);
 
   useEffect(() => {
+    // Restart from a known state so a remount or a changed text can't resume
+    // mid-word against a caret that thinks it is somewhere else.
+    indexRef.current = 0;
+    isDeletingRef.current = false;
+    setPhase('idle');
+
     const updateText = (value: string) => {
       if (spanRef.current) {
-        spanRef.current.textContent = value || '\u00A0';
+        spanRef.current.textContent = value || ' ';
       }
     };
+
+    updateText('');
 
     const handleTyping = () => {
       const currentIndex = indexRef.current;
@@ -55,28 +73,30 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) 
         const prevChar = currentIndex > 0 ? text[currentIndex - 1] : '';
         updateText(text.slice(0, currentIndex + 1));
         indexRef.current = currentIndex + 1;
-        const nextSpeed = getTypingSpeed(currentChar, prevChar, false);
-        timeoutRef.current = setTimeout(handleTyping, nextSpeed);
+        setPhase('typing');
+        timeoutRef.current = setTimeout(handleTyping, getTypingSpeed(currentChar, prevChar, false));
 
       } else if (!isDeleting && currentIndex === text.length) {
+        setPhase('idle');
         timeoutRef.current = setTimeout(() => {
           isDeletingRef.current = true;
           handleTyping();
-        }, 2000);
+        }, HOLD_COMPLETE);
 
       } else if (isDeleting && currentIndex > 0) {
         indexRef.current = currentIndex - 1;
         updateText(text.slice(0, currentIndex - 1));
-        const nextSpeed = getTypingSpeed('', '', true);
-        timeoutRef.current = setTimeout(handleTyping, nextSpeed);
+        setPhase('deleting');
+        timeoutRef.current = setTimeout(handleTyping, getTypingSpeed('', '', true));
 
-      } else if (isDeleting && currentIndex === 0) {
+      } else {
         isDeletingRef.current = false;
-        timeoutRef.current = setTimeout(handleTyping, 500);
+        setPhase('idle');
+        timeoutRef.current = setTimeout(handleTyping, HOLD_EMPTY);
       }
     };
 
-    timeoutRef.current = setTimeout(handleTyping, 1000);
+    timeoutRef.current = setTimeout(handleTyping, START_DELAY);
 
     return () => {
       if (timeoutRef.current) {
@@ -86,13 +106,16 @@ const TypingAnimation: React.FC<TypingAnimationProps> = ({ text, speed = 128 }) 
   }, [text, getTypingSpeed]);
 
   return (
-    <div className='nidora-typing'>
-      <h1 style={{ display: 'inline-flex', position: 'relative', alignItems: 'center' }}>
-        <span ref={spanRef}>{'\u00A0'}</span>
-        <div className="custom-caret" style={{ position: 'relative', marginLeft: '2px' }} />
+    <div className="nidora-typing">
+      <h1>
+        <span ref={spanRef}>{' '}</span>
+        <span
+          className={`custom-caret${phase === 'idle' ? ' custom-caret-idle' : ''}`}
+          aria-hidden="true"
+        />
       </h1>
     </div>
   );
-}
+};
 
 export default TypingAnimation;

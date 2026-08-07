@@ -7,15 +7,16 @@ const en = {
     contact: 'Contact',
   },
   home: {
-    heading: 'Design, Develop, Deliver',
+    heading: 'Turn pixels into intelligence',
     description:
-      'We provide cutting-edge software solutions tailored to your business needs. Transform your ideas into reality with our expert development team.',
+      'We engineer efficient inference pipelines, train models and LoRAs, and put frontier models to work in production — with deep expertise in visual large language models.',
+    technologies: 'Technologies we build with',
   },
   about: {
     heading: 'About Us',
-    p1: 'Nidora Software is a passionate team of experienced developers, designers, and innovators dedicated to crafting exceptional digital experiences. Founded with a vision to bridge the gap between technology and business success, we specialize in creating custom software solutions that drive growth and efficiency.',
-    p2: 'With expertise spanning mobile development, web applications, AI integration, and blockchain technology, we bring a comprehensive approach to every project. Our commitment to quality, innovation, and client satisfaction has made us a trusted partner for businesses of all sizes.',
-    p3: "At Nidora, we don't just build software – we build lasting partnerships and solutions that evolve with your business needs. Let us help you navigate the digital transformation journey with confidence and expertise.",
+    p1: 'Nidora Software is an AI engineering team specialised in visual large language models. We design, train and serve the models behind image, video and document understanding products — from the first dataset to the GPU that answers the request.',
+    p2: 'Our work is measured in throughput, latency and cost per request. We build inference pipelines on PyTorch, SGLang and ComfyUI, get more out of every GPU with kernels like SageAttention, and deploy across providers such as RunPod and Vast so capacity follows demand instead of running ahead of it.',
+    p3: 'We fine-tune open-weight and frontier models, train task-specific LoRAs, and evaluate them against real product metrics rather than benchmarks alone. Whether you need a video generation pipeline, a document-understanding VLM, or a faster and cheaper version of what you already run, we take it from prototype to production.',
   },
   services: {
     heading: 'Services',
@@ -45,7 +46,7 @@ const en = {
   },
   footer: {
     companyName: 'Nidora Software',
-    tagline: 'Transforming ideas into powerful digital solutions',
+    tagline: 'Visual AI, engineered for production',
     copyright: 'Nidora Software. All rights reserved.',
   },
 };

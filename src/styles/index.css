@@ -113,50 +113,6 @@ body {
 }
 
 
-/* Background Video */
-.background-video {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* Hide video controls on all browsers */
-.background-video::-webkit-media-controls {
-  display: none !important;
-}
-
-.background-video::-webkit-media-controls-start-playback-button {
-  display: none !important;
-  -webkit-appearance: none;
-}
-
-/* Additional mobile-specific video fixes */
-@media (max-width: 768px) {
-  .background-video {
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-  }
-}
-
-/* Video Overlay */
-.video-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: -1;
-  pointer-events: none;
-  will-change: transform;
-}
 
 /* Content */
 .content {
@@ -288,6 +244,9 @@ body {
 
 .nidora-typing h1 {
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
   font-size: 2rem;
   font-weight: 700;
   background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
@@ -305,12 +264,21 @@ body {
 
 .custom-caret {
   display: inline-block;
-  width: 2px;
-  height: 1.2em;
+  flex: 0 0 auto;
+  width: 3px;
+  height: 1.05em;
+  border-radius: 1px;
   background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-  animation: blink 1s step-end infinite;
-  vertical-align: middle;
   margin-left: 2px;
+  /* Solid by default: while characters are landing, a blinking caret reads as
+     being out of step with the text. */
+  opacity: 1;
+}
+
+/* Blink only during the holds at either end of the cycle. Re-adding the class
+   restarts the animation, so the caret is always visible on the first frame. */
+.custom-caret-idle {
+  animation: blink 1.06s step-end infinite;
 }
 
 .nav-actions {
@@ -464,7 +432,8 @@ body {
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 120px 20px 80px;
+  /* Bottom padding leaves room for the technology carousel pinned to the edge. */
+  padding: 120px 20px 170px;
 }
 
 #home .section-content {
@@ -512,6 +481,149 @@ body {
   margin: 0 auto;
   max-width: 600px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Home Section - Technology Carousel */
+.tech-carousel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.25rem 0;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  z-index: 2;
+  /* Decorative strip: no interaction, so keep the plain arrow everywhere. */
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tech-carousel-viewport {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  /* Fade the logos out into the video instead of clipping them hard. */
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.tech-carousel-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Duration is tuned to the track width: ~25px per second, so adding logos
+     lengthens the cycle instead of speeding the strip up. */
+  animation: tech-carousel-scroll 100s linear infinite;
+  will-change: transform;
+}
+
+.tech-carousel-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 34px;
+  /* The spacing lives on the item, not as a track gap, so every item occupies
+     the same repeating unit and the two halves stay exactly equal. */
+  padding-right: 4rem;
+}
+
+.tech-carousel-logo {
+  height: 100%;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  object-position: center;
+  /* Flatten every brand palette to white so the strip reads as one system. */
+  filter: brightness(0) invert(1);
+  opacity: 0.75;
+}
+
+/* Each wordmark has its own cap height, canvas padding and descenders, so they
+   are scaled individually to land on a matching optical size rather than all
+   being snapped to the row height. All-caps marks sit lowest, mixed-case marks
+   with descenders sit highest. */
+/* Heavy all-caps letterforms read larger than their measured height. */
+.tech-carousel-logo-nvidia {
+  height: 58%;
+}
+
+.tech-carousel-logo-comfyui,
+.tech-carousel-logo-vast {
+  height: 80%;
+}
+
+.tech-carousel-logo-runpod {
+  height: 85%;
+}
+
+/* Same again: a chunky italic display face needs to sit lower than its box. */
+.tech-carousel-logo-sglang {
+  height: 78%;
+}
+
+.tech-carousel-logo-wan,
+.tech-carousel-logo-pytorch {
+  height: 90%;
+}
+
+.tech-carousel-logo-react {
+  height: 92%;
+}
+
+.tech-carousel-logo-nodejs {
+  height: 94%;
+}
+
+.tech-carousel-logo-minimax {
+  height: 96%;
+}
+
+.tech-carousel-name {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@keyframes tech-carousel-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    /* Half the track is one full pass of the list. */
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-carousel-track {
+    animation: none;
+  }
+
+  /* Without the scroll, the row has to be reachable by hand. */
+  .tech-carousel-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .tech-carousel-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* The second pass only exists to feed the loop. */
+  .tech-carousel-item[aria-hidden='true'] {
+    display: none;
+  }
 }
 
 /* About Section */
@@ -1903,7 +2015,29 @@ html {
 
   #home {
     padding-top: 100px;
+    padding-bottom: 140px;
     width: 100%;
+  }
+
+  .tech-carousel {
+    padding: 0.875rem 0;
+  }
+
+  .tech-carousel-track {
+    animation-duration: 76s;
+  }
+
+  .tech-carousel-item {
+    height: 26px;
+    padding-right: 2.5rem;
+  }
+
+  .tech-carousel-logo {
+    max-width: 140px;
+  }
+
+  .tech-carousel-name {
+    font-size: 1.0625rem;
   }
 
   #home h1 {

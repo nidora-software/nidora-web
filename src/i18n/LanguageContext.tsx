@@ -15,7 +15,9 @@ interface LanguageContextType {
 const translations: Record<Language, Translations> = { en, tr };
 
 function detectBrowserLanguage(): Language {
-  const browserLang = navigator.language || (navigator as any).userLanguage || '';
+  // `userLanguage` is a legacy IE/Edge fallback that isn't in the DOM typings.
+  const legacyLang = (navigator as Navigator & { userLanguage?: string }).userLanguage;
+  const browserLang = navigator.language || legacyLang || '';
   if (browserLang.startsWith('tr')) return 'tr';
   return 'en';
 }
