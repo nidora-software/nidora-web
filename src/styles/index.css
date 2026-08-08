@@ -518,7 +518,7 @@ body {
   list-style: none;
   /* Duration is tuned to the track width: ~25px per second, so adding logos
      lengthens the cycle instead of speeding the strip up. */
-  animation: tech-carousel-scroll 112s linear infinite;
+  animation: tech-carousel-scroll 121s linear infinite;
   will-change: transform;
 }
 

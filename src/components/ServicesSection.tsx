@@ -5,19 +5,13 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faBolt,
   faBrain,
-  faChartLine,
   faCloud,
-  faCompress,
-  faCubes,
-  faDatabase,
   faDiagramProject,
   faEye,
   faFilm,
-  faGaugeHigh,
   faImages,
   faLayerGroup,
   faMicrochip,
-  faNetworkWired,
   faServer,
   faSliders,
   faWandMagicSparkles,
@@ -53,19 +47,15 @@ const services: ServiceCell[] = [
   { key: 'loraTuning', icon: faSliders, col: -1, row: 1, ring: 1, hue: 42 },
   { key: 'training', icon: faLayerGroup, col: -1, row: -1, ring: 1, hue: 24 },
 
-  // Ring 2 — the stack underneath, mirroring the technologies we run.
+  // Ring 2 — the stack underneath. One cell per ring-1 offering, sitting
+  // directly outward from it and carrying a neighbouring hue, so each pair
+  // reads as a radial spoke rather than as a second unbroken ring.
   { key: 'frontierModels', icon: faMicrochip, col: 0, row: -4, ring: 2, hue: 286 },
-  { key: 'multimodalRag', icon: faCubes, col: 1, row: -3, ring: 2, hue: 250 },
-  { key: 'workflows', icon: faDiagramProject, col: 2, row: -2, ring: 2, hue: 214 },
-  { key: 'kernels', icon: faGaugeHigh, col: 2, row: 0, ring: 2, hue: 190 },
-  { key: 'gpuCloud', icon: faCloud, col: 2, row: 2, ring: 2, hue: 165 },
-  { key: 'diffusion', icon: faImages, col: 1, row: 3, ring: 2, hue: 320 },
+  { key: 'gpuCloud', icon: faCloud, col: 2, row: -2, ring: 2, hue: 214 },
+  { key: 'apps', icon: faReact, col: 2, row: 2, ring: 2, hue: 158 },
   { key: 'videoPipelines', icon: faFilm, col: 0, row: 4, ring: 2, hue: 340 },
-  { key: 'quantisation', icon: faCompress, col: -1, row: 3, ring: 2, hue: 10 },
-  { key: 'distributed', icon: faNetworkWired, col: -2, row: 2, ring: 2, hue: 32 },
-  { key: 'datasets', icon: faDatabase, col: -2, row: 0, ring: 2, hue: 48 },
-  { key: 'evaluation', icon: faChartLine, col: -2, row: -2, ring: 2, hue: 96 },
-  { key: 'apps', icon: faReact, col: -1, row: -3, ring: 2, hue: 132 },
+  { key: 'diffusion', icon: faImages, col: -2, row: 2, ring: 2, hue: 26 },
+  { key: 'workflows', icon: faDiagramProject, col: -2, row: -2, ring: 2, hue: 10 },
 ];
 
 const ServicesSection: React.FC = () => {
@@ -97,8 +87,8 @@ const ServicesSection: React.FC = () => {
           </ul>
         </div>
 
-        {/* Narrow screens can't carry nineteen readable hexes, so the outer ring
-            falls back to a plain list rather than disappearing. */}
+        {/* Narrow screens can't carry the full comb, so the outer ring falls
+            back to a plain list rather than disappearing. */}
         <ul className="services-stack-list" aria-label={t.services.heading}>
           {services
             .filter((service) => service.ring === 2)

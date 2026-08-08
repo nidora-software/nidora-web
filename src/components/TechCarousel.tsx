@@ -13,6 +13,7 @@ import pythonLogo from "../assets/images/tech/python.svg";
 import nodejsLogo from "../assets/images/tech/nodejs.svg";
 import reactLogo from "../assets/images/tech/react.svg";
 import cloudflareLogo from "../assets/images/tech/cloudflare.svg";
+import dockerLogo from "../assets/images/tech/docker.png";
 import awsLogo from "../assets/images/tech/aws.svg";
 import nvidiaLogo from "../assets/images/tech/nvidia.svg";
 
@@ -46,6 +47,9 @@ const technologies: Technology[] = [
   { slug: "vast", name: "Vast", logo: vastLogo, width: 174, height: 46 },
   { slug: "aws", name: "AWS", logo: awsLogo, width: 304, height: 182 },
   { slug: "cloudflare", name: "Cloudflare", logo: cloudflareLogo, width: 101, height: 34 },
+  // The mark sits above the wordmark's cap height, so it keeps the full row
+  // height instead of being scaled up like the pure wordmarks around it.
+  { slug: "docker", name: "Docker", logo: dockerLogo, width: 1202, height: 309 },
   { slug: "nodejs", name: "Node.js", logo: nodejsLogo, width: 267, height: 80 },
   { slug: "react", name: "React", logo: reactLogo, width: 102, height: 33 },
 ];
