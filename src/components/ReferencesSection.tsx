@@ -3,6 +3,8 @@ import aptapLogo from '../assets/images/aptap.png';
 import devsfieldLogo from '../assets/images/devsfield.png';
 import daikinLogo from '../assets/images/daikin.png';
 import hubxLogo from '../assets/images/hubx.svg';
+import bilisimVadisiLogo from '../assets/images/bilisimvadisi.svg';
+import melettoLogo from '../assets/images/meletto.png';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const ReferencesSection: React.FC = () => {
@@ -10,10 +12,10 @@ const ReferencesSection: React.FC = () => {
 
   const references = [
     {
-      name: 'Devsfield',
-      className: 'reference-devsfield',
-      logo: devsfieldLogo,
-      url: 'https://devsfield.com'
+      name: 'Bilişim Vadisi',
+      className: 'reference-bilisimvadisi',
+      logo: bilisimVadisiLogo,
+      url: 'https://bilisimvadisi.com.tr'
     },
     {
       name: 'ApTap',
@@ -22,16 +24,28 @@ const ReferencesSection: React.FC = () => {
       url: 'https://aptap.co.uk'
     },
     {
-      name: 'Daikin',
-      className: 'reference-daikin',
-      logo: daikinLogo,
-      url: 'https://www.daikin.com'
+      name: 'Meletto',
+      className: 'reference-meletto',
+      logo: melettoLogo,
+      url: 'https://meletto.co'
     },
     {
       name: 'HubX',
       className: 'reference-hubx',
       logo: hubxLogo,
       url: 'https://hubx.co'
+    },
+    {
+      name: 'Devsfield',
+      className: 'reference-devsfield',
+      logo: devsfieldLogo,
+      url: 'https://devsfield.com'
+    },
+    {
+      name: 'Daikin',
+      className: 'reference-daikin',
+      logo: daikinLogo,
+      url: 'https://www.daikin.com'
     }
   ];
 

@@ -1025,9 +1025,9 @@ body {
 
 .references-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
-  max-width: 700px;
+  max-width: 1040px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -1110,8 +1110,19 @@ a.reference-card:hover .reference-logo,
 
 /* Reference-specific styles */
 .reference-devsfield .reference-logo {
-  max-width: 280px;
-  max-height: 130px;
+  max-width: 200px;
+  max-height: 44px;
+}
+
+/* Wide wordmarks need more room than the default logo box */
+.reference-bilisimvadisi .reference-logo {
+  max-width: 240px;
+  max-height: 52px;
+}
+
+.reference-meletto .reference-logo {
+  max-width: 170px;
+  max-height: 40px;
 }
 
 /* HubX SVG color handling */
@@ -1163,6 +1174,13 @@ a.reference-card.reference-hubx:hover .reference-logo,
 }
 
 /* Responsive References */
+@media screen and (max-width: 1024px) {
+  .references-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 700px;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .references-grid {
     grid-template-columns: 1fr;
@@ -1180,8 +1198,18 @@ a.reference-card.reference-hubx:hover .reference-logo,
   }
 
   .reference-devsfield .reference-logo {
-    max-width: 230px;
-    max-height: 110px;
+    max-width: 175px;
+    max-height: 38px;
+  }
+
+  .reference-bilisimvadisi .reference-logo {
+    max-width: 205px;
+    max-height: 45px;
+  }
+
+  .reference-meletto .reference-logo {
+    max-width: 150px;
+    max-height: 35px;
   }
 
   .reference-name {
@@ -1206,8 +1234,18 @@ a.reference-card.reference-hubx:hover .reference-logo,
   }
 
   .reference-devsfield .reference-logo {
-    max-width: 200px;
-    max-height: 95px;
+    max-width: 150px;
+    max-height: 33px;
+  }
+
+  .reference-bilisimvadisi .reference-logo {
+    max-width: 175px;
+    max-height: 38px;
+  }
+
+  .reference-meletto .reference-logo {
+    max-width: 130px;
+    max-height: 30px;
   }
 
   .reference-name {
