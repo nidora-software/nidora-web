@@ -46,7 +46,7 @@ const tr = {
     name: 'Ad Soyad',
     email: 'E-posta',
     message: 'Mesaj',
-    send: 'E-posta uygulamasında aç',
+    send: 'Mesaj Gönder',
     orWrite: 'Ya da doğrudan şu adrese yazın:',
     mapTitle: 'Nidora Ofis Konumu',
     address:

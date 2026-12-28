@@ -46,7 +46,7 @@ const en = {
     name: 'Name',
     email: 'Email',
     message: 'Message',
-    send: 'Open in your mail app',
+    send: 'Send Message',
     orWrite: 'Or write to us directly at',
     mapTitle: 'Nidora Office Location',
     address:
