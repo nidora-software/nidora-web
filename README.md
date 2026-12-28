@@ -46,14 +46,13 @@ Pushing to `main` runs [.github/workflows/workflow.yml](.github/workflows/workfl
 
 ## Legal pages for Element Wars
 
-`public/woe/privacy/index.html` and `public/woe/terms/index.html` are the
-privacy policy and terms of use the Element Wars game and its store listings
-link to, at `https://nidora.dev/woe/privacy` and `https://nidora.dev/woe/terms`.
-They are static pages (shared `public/woe/style.css`), deployed with the site.
+`/woe/privacy` and `/woe/terms` are client-side routes (react-router) rendering
+`src/pages/legal/PrivacyPage.tsx` and `TermsPage.tsx`, the privacy policy and
+terms of use the Element Wars game and its store listings link to. Any other
+unknown path redirects to the home page.
 
-The bucket is a plain S3 origin, so those clean paths need the CloudFront
-Function in `cloudfront/url-rewrite.js` attached to the distribution's viewer
-request (one-time console step described in the file). Until it is attached,
-the pages are reachable at `/woe/privacy/index.html` and `/woe/terms/index.html`.
+Direct requests to a route need CloudFront to serve `index.html` for missing
+keys: the one-time custom error responses are described in `cloudfront/README.md`.
+Until they are in place, `https://nidora.dev/woe/privacy` returns 403.
 
-When the text changes, update the effective date in the page header.
+When the text changes, update the effective date in the page's `meta` line.

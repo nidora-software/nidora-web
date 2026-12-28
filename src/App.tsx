@@ -1,4 +1,5 @@
 import React, { lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import HomeSection from './components/HomeSection';
 
@@ -7,8 +8,11 @@ const ServicesSection = lazy(() => import('./components/ServicesSection'));
 const ReferencesSection = lazy(() => import('./components/ReferencesSection'));
 const ContactSection = lazy(() => import('./components/ContactSection'));
 const Footer = lazy(() => import('./components/Footer'));
+const PrivacyPage = lazy(() => import('./pages/legal/PrivacyPage'));
+const TermsPage = lazy(() => import('./pages/legal/TermsPage'));
 
-function App() {
+/** The one-page site: sections scrolled to by hash. */
+function HomePage() {
   React.useEffect(() => {
     // Function to handle the scrolling when a hash is detected
     const handleHashChange = () => {
@@ -58,6 +62,20 @@ function App() {
         <Footer />
       </Suspense>
     </div>
+  );
+}
+
+/** Routes: the home page, the Element Wars legal pages, and a catch-all that sends unknown paths home. */
+function App() {
+  return (
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/woe/privacy" element={<PrivacyPage />} />
+        <Route path="/woe/terms" element={<TermsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   );
 }
 
