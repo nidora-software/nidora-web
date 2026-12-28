@@ -51,8 +51,7 @@ Pushing to `main` runs [.github/workflows/workflow.yml](.github/workflows/workfl
 terms of use the Element Wars game and its store listings link to. Any other
 unknown path redirects to the home page.
 
-Direct requests to a route need CloudFront to serve `index.html` for missing
-keys: the one-time custom error responses are described in `cloudfront/README.md`.
-Until they are in place, `https://nidora.dev/woe/privacy` returns 403.
+Direct requests to a route need the host to serve `index.html` for paths that
+are not files (the usual single-page-app fallback).
 
 When the text changes, update the effective date in the page's `meta` line.
