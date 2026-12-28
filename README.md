@@ -43,3 +43,17 @@ Build and test configuration lives in [vite.config.ts](vite.config.ts). Static a
 ## Deployment
 
 Pushing to `main` runs [.github/workflows/workflow.yml](.github/workflows/workflow.yml), which type-checks, lints, builds, and deploys `build/` to S3 with a CloudFront invalidation.
+
+## Legal pages for Element Wars
+
+`public/woe/privacy/index.html` and `public/woe/terms/index.html` are the
+privacy policy and terms of use the Element Wars game and its store listings
+link to, at `https://nidora.dev/woe/privacy` and `https://nidora.dev/woe/terms`.
+They are static pages (shared `public/woe/style.css`), deployed with the site.
+
+The bucket is a plain S3 origin, so those clean paths need the CloudFront
+Function in `cloudfront/url-rewrite.js` attached to the distribution's viewer
+request (one-time console step described in the file). Until it is attached,
+the pages are reachable at `/woe/privacy/index.html` and `/woe/terms/index.html`.
+
+When the text changes, update the effective date in the page header.
