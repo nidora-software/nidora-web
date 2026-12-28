@@ -55,3 +55,19 @@ Direct requests to a route need the host to serve `index.html` for paths that
 are not files (the usual single-page-app fallback).
 
 When the text changes, update the effective date in the page's `meta` line.
+
+## Contact form
+
+The contact form sends nothing itself: submitting it opens the visitor's mail
+app through a `mailto:` link to `eren@nidora.dev` with the subject and a body
+carrying the message, name and address (`contactMailto` in
+`src/components/ContactSection.tsx`). The address is also shown under the form
+for visitors without a configured mail app. No backend, captcha or database is
+involved. Firebase stays for Google Analytics only (`src/firebase.ts`, started
+after the first render and skipped in dev builds).
+
+The earlier form wrote to a Firestore collection the Trigger Email extension
+watched. That database is still open to anyone holding the old public config,
+so close it once: `firebase deploy --only firestore:rules` with the deny-all
+`firestore.rules` here (or paste it in the Firebase console), and uninstall the
+Trigger Email extension. Anonymous sign-in can be disabled in Authentication.

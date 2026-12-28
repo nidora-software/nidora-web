@@ -1,0 +1,8 @@
+rules_version = '2';
+service cloud.firestore {
+  // The site no longer uses Firestore: the contact form opens the visitor's mail app instead.
+  // Deny everything so the database the old form wrote to cannot be used by anyone.
+  match /{document=**} {
+    allow read, write: if false;
+  }
+}

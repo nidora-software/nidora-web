@@ -46,10 +46,8 @@ const en = {
     name: 'Name',
     email: 'Email',
     message: 'Message',
-    send: 'Send Message',
-    successAlert: 'Message sent successfully!',
-    errorAlert: 'Failed to send message. Please try again later.',
-    captchaAlert: 'Please verify that you are not a robot.',
+    send: 'Open in your mail app',
+    orWrite: 'Or write to us directly at',
     mapTitle: 'Nidora Office Location',
     address:
       'İzmir Teknoloji Üssü, Gülbahçe, İçmeler Caddesi, 35433 Urla/İzmir, Türkiye',

@@ -1,30 +1,24 @@
 import React, { useState, useRef, useEffect } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
-import { collection, addDoc, Firestore, getFirestore } from "firebase/firestore";
-import { initializeApp, getApps } from "firebase/app";
-import { getAuth, signInAnonymously } from "firebase/auth";
 import { useLanguage } from "../i18n/LanguageContext";
 
-// Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyCUv_XddKMRThA_8NZcowIrNp2c_s146oE",
-  authDomain: "nidora-web.firebaseapp.com",
-  projectId: "nidora-web",
-  storageBucket: "nidora-web.appspot.com",
-  messagingSenderId: "333137468007",
-  appId: "1:333137468007:web:95a29f22c95d15d4b812c2",
-  measurementId: "G-JKX9RDE3D6"
-};
-
-function getFirebaseDb(): Firestore {
-  const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-  return getFirestore(app);
-}
+/** Where the contact form's mail goes; shown next to the form so visitors can also write by hand. */
+const CONTACT_EMAIL = "eren@nidora.dev";
 
 interface FormData {
   name: string;
   email: string;
   message: string;
+}
+
+/**
+ * Builds the mailto: url the form hands to the visitor's mail app: subject and a body that
+ * carries the message plus the sender's name and address, so nothing is sent by the site
+ * itself and nothing needs a backend, a captcha or a database.
+ */
+function contactMailto(to: string, data: FormData): string {
+  const subject = `Website contact from ${data.name.trim()}`;
+  const body = `${data.message.trim()}\n\n--\n${data.name.trim()}\n${data.email.trim()}`;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 const ContactForm: React.FC = () => {
@@ -33,20 +27,7 @@ const ContactForm: React.FC = () => {
     email: "",
     message: "",
   });
-  const [captchaVerified, setCaptchaVerified] = useState<boolean>(false);
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
-  const dbRef = useRef<Firestore | null>(null);
   const { t } = useLanguage();
-
-  // Initialize Firebase lazily when this section mounts
-  useEffect(() => {
-    const db = getFirebaseDb();
-    dbRef.current = db;
-    const auth = getAuth();
-    signInAnonymously(auth).catch((error) => {
-      console.error("Authentication failed:", error);
-    });
-  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -55,58 +36,10 @@ const ContactForm: React.FC = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleCaptchaChange = (value: string | null) => {
-    setCaptchaVerified(!!value);
-  };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (captchaVerified) {
-      try {
-        const db = dbRef.current ?? getFirebaseDb();
-        const ts = new Date();
-
-        const emailBody = `
-          <html>
-            <body>
-              <p>${formData.message}</p>
-              <div>
-                <span><strong>Name: </strong>${formData.name}</span>
-                <br>
-                <span><strong>Email: </strong>${formData.email}</span>
-                <br>
-                <span><strong>Timestamp: </strong>${ts}</span>
-                <br>
-              </div>
-            </body>
-          </html>
-        `;
-
-        await addDoc(collection(db, "contactMessages"), {
-          from: formData.email,
-          replyTo: formData.email,
-          name: formData.name,
-          to: "eren@nidora.dev",
-          message: {
-            subject: `Contact Us <${formData.email}>`,
-            html: emailBody,
-          },
-          timestamp: ts,
-        });
-
-        alert(t.contact.successAlert);
-        setFormData({ name: "", email: "", message: "" });
-        setCaptchaVerified(false);
-        if (recaptchaRef.current) {
-          recaptchaRef.current.reset();
-        }
-      } catch (error) {
-        console.error("Error sending message: ", error);
-        alert(t.contact.errorAlert);
-      }
-    } else {
-      alert(t.contact.captchaAlert);
-    }
+    // Opens the default mail app with everything filled in; the visitor reviews and sends from there.
+    window.location.href = contactMailto(CONTACT_EMAIL, formData);
   };
 
   const mapWrapperRef = useRef<HTMLDivElement>(null);
@@ -201,13 +134,11 @@ const ContactForm: React.FC = () => {
                   required
                 ></textarea>
               </div>
-              <ReCAPTCHA
-                ref={recaptchaRef}
-                sitekey="6LcnslQdAAAAAHeswXVF33nz2ly10L-iiQoHSbaH"
-                onChange={handleCaptchaChange}
-                className="g-recaptcha"
-              />
               <button type="submit">{t.contact.send}</button>
+              <p className="contact-fallback">
+                {t.contact.orWrite}{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              </p>
             </form>
           </div>
         </div>

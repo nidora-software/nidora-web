@@ -46,10 +46,8 @@ const tr = {
     name: 'Ad Soyad',
     email: 'E-posta',
     message: 'Mesaj',
-    send: 'Mesaj Gönder',
-    successAlert: 'Mesajınız başarıyla gönderildi!',
-    errorAlert: 'Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin.',
-    captchaAlert: 'Lütfen robot olmadığınızı doğrulayın.',
+    send: 'E-posta uygulamasında aç',
+    orWrite: 'Ya da doğrudan şu adrese yazın:',
     mapTitle: 'Nidora Ofis Konumu',
     address:
       'İzmir Teknoloji Üssü, Gülbahçe, İçmeler Caddesi, 35433 Urla/İzmir, Türkiye',
