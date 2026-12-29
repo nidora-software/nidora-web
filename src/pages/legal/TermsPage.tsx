@@ -4,11 +4,11 @@ import LegalLayout from './LegalLayout';
 const CONTACT = 'eren@nidora.dev';
 const GOVERNING_LAW = 'the Republic of Türkiye';
 
-/** Terms of use for the War of Elements game. Update the effective date whenever the text changes. */
+/** Terms of use for the Emerge game. Update the effective date whenever the text changes. */
 const TermsPage: React.FC = () => (
-  <LegalLayout title="Terms of Use" meta="War of Elements, by Nidora Software · Effective 28 December 2026">
+  <LegalLayout title="Terms of Use" meta="Emerge – Chaos Awaits, by Nidora Software · Effective 29 December 2026">
     <p>
-      By installing or playing War of Elements ("the game") you agree to these terms. If you do not agree, do not use
+      By installing or playing Emerge ("the game") you agree to these terms. If you do not agree, do not use
       the game. If you are under the age of majority where you live, a parent or guardian must agree on your behalf.
     </p>
 

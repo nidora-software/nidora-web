@@ -44,15 +44,20 @@ Build and test configuration lives in [vite.config.ts](vite.config.ts). Static a
 
 Pushing to `main` runs [.github/workflows/workflow.yml](.github/workflows/workflow.yml), which type-checks, lints, builds, and deploys `build/` to S3 with a CloudFront invalidation.
 
-## Legal pages for War of Elements
+## Legal pages for Emerge
 
-`/woe/privacy` and `/woe/terms` are client-side routes (react-router) rendering
-`src/pages/legal/PrivacyPage.tsx` and `TermsPage.tsx`, the privacy policy and
-terms of use the War of Elements game and its store listings link to. Any other
-unknown path redirects to the home page.
+`/emerge/privacy` and `/emerge/terms` are client-side routes (react-router)
+rendering `src/pages/legal/PrivacyPage.tsx` and `TermsPage.tsx`, the privacy
+policy and terms of use the Emerge game (formerly War of Elements) and its store
+listings link to. The game's pages used to live under `/woe`; `/woe/*` redirects
+client-side to the same path under `/emerge` so older links keep working. Any
+other unknown path redirects to the home page.
 
 Direct requests to a route need the host to serve `index.html` for paths that
-are not files (the usual single-page-app fallback).
+are not files (the usual single-page-app fallback). The S3 + CloudFront host has
+no static redirect file (no `_redirects` equivalent), so the `/woe` redirect runs
+in the browser only; a CloudFront Function would be the place for a server-side
+301 if one is ever wanted.
 
 When the text changes, update the effective date in the page's `meta` line.
 
@@ -74,7 +79,7 @@ Trigger Email extension. Anonymous sign-in can be disabled in Authentication.
 
 ## app-ads.txt
 
-`public/app-ads.txt` authorises AdMob to sell ads for the War of Elements apps,
+`public/app-ads.txt` authorises AdMob to sell ads for the Emerge apps,
 which name nidora.dev as their developer site in both stores. AdMob checks it
 at `https://nidora.dev/app-ads.txt`; add a line per network if ad mediation
 partners are added later.

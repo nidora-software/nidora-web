@@ -19,14 +19,14 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nidora.dev/woe/privacy</loc>
-    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+    <loc>https://nidora.dev/emerge/privacy</loc>
+    <lastmod>2026-12-29T00:00:00+00:00</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://nidora.dev/woe/terms</loc>
-    <lastmod>2026-12-28T00:00:00+00:00</lastmod>
+    <loc>https://nidora.dev/emerge/terms</loc>
+    <lastmod>2026-12-29T00:00:00+00:00</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

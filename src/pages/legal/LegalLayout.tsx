@@ -15,7 +15,7 @@ interface LegalLayoutProps {
 const LegalLayout: React.FC<LegalLayoutProps> = ({ title, meta, children }) => {
   React.useEffect(() => {
     const previous = document.title;
-    document.title = `${title} – War of Elements | Nidora Software`;
+    document.title = `${title} – Emerge | Nidora Software`;
     window.scrollTo({ top: 0 });
     return () => { document.title = previous; };
   }, [title]);
@@ -28,8 +28,8 @@ const LegalLayout: React.FC<LegalLayoutProps> = ({ title, meta, children }) => {
           <span>nidora.dev</span>
         </Link>
         <nav className="legal-nav" aria-label="Legal pages">
-          <NavLink to="/woe/privacy">Privacy Policy</NavLink>
-          <NavLink to="/woe/terms">Terms of Use</NavLink>
+          <NavLink to="/emerge/privacy">Privacy Policy</NavLink>
+          <NavLink to="/emerge/terms">Terms of Use</NavLink>
         </nav>
       </header>
       <main className="legal">

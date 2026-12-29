@@ -3,11 +3,11 @@ import LegalLayout from './LegalLayout';
 
 const CONTACT = 'eren@nidora.dev';
 
-/** Privacy policy for the War of Elements game. Update the effective date whenever the text changes. */
+/** Privacy policy for the Emerge game. Update the effective date whenever the text changes. */
 const PrivacyPage: React.FC = () => (
-  <LegalLayout title="Privacy Policy" meta="War of Elements, by Nidora Software · Effective 29 December 2026">
+  <LegalLayout title="Privacy Policy" meta="Emerge – Chaos Awaits, by Nidora Software · Effective 29 December 2026">
     <p>
-      This policy explains what information the War of Elements mobile game ("the game", "we") handles, and why.
+      This policy explains what information the Emerge mobile game ("the game", "we") handles, and why.
       The short version: the game has no accounts, your progress stays on your device, and the only data that
       leaves your device is what the advertising and purchase services below need to work.
     </p>

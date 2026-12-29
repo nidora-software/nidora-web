@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import HomeSection from './components/HomeSection';
 
@@ -65,14 +65,21 @@ function HomePage() {
   );
 }
 
-/** Routes: the home page, the War of Elements legal pages, and a catch-all that sends unknown paths home. */
+/** The game's pages lived under /woe before the rename to Emerge; send old links to the same path under /emerge. */
+function LegacyGameRedirect() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={pathname.replace(/^\/woe(?=\/|$)/, '/emerge') + search + hash} replace />;
+}
+
+/** Routes: the home page, the Emerge legal pages, the old /woe paths, and a catch-all that sends unknown paths home. */
 function App() {
   return (
     <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/woe/privacy" element={<PrivacyPage />} />
-        <Route path="/woe/terms" element={<TermsPage />} />
+        <Route path="/emerge/privacy" element={<PrivacyPage />} />
+        <Route path="/emerge/terms" element={<TermsPage />} />
+        <Route path="/woe/*" element={<LegacyGameRedirect />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
