@@ -3,11 +3,11 @@ import LegalLayout from './LegalLayout';
 
 const CONTACT = 'eren@nidora.dev';
 
-/** Privacy policy for the Element Wars game. Update the effective date whenever the text changes. */
+/** Privacy policy for the War of Elements game. Update the effective date whenever the text changes. */
 const PrivacyPage: React.FC = () => (
-  <LegalLayout title="Privacy Policy" meta="Element Wars, by Nidora Software · Effective 29 December 2026">
+  <LegalLayout title="Privacy Policy" meta="War of Elements, by Nidora Software · Effective 29 December 2026">
     <p>
-      This policy explains what information the Element Wars mobile game ("the game", "we") handles, and why.
+      This policy explains what information the War of Elements mobile game ("the game", "we") handles, and why.
       The short version: the game has no accounts, your progress stays on your device, and the only data that
       leaves your device is what the advertising and purchase services below need to work.
     </p>
@@ -39,10 +39,14 @@ const PrivacyPage: React.FC = () => (
         <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.
       </li>
       <li>
-        <strong>Firebase Remote Config (game settings).</strong> Lets us adjust balance values and ad timing without
-        an app update. It uses a Firebase installation identifier and basic device information to fetch the
-        settings. See <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>.
-        Builds that fetch settings from our own server instead send only a plain download request with no identifier.
+        <strong>Google Firebase (analytics and game settings).</strong> Firebase Analytics records how the game is
+        played: battles started and finished, merges, purchases and ads viewed, with the stage they happened on,
+        plus device type, app version, country and an app instance identifier Firebase creates for your
+        installation. We use this to balance the game and see where players get stuck; it is not linked to you
+        by name. Firebase Remote Config lets us adjust balance values and ad timing without an app update, using
+        the same installation identifier. See{' '}
+        <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>. You can reset
+        the identifier by reinstalling the game.
       </li>
     </ul>
 

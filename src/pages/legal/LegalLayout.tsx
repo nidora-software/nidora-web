@@ -15,7 +15,7 @@ interface LegalLayoutProps {
 const LegalLayout: React.FC<LegalLayoutProps> = ({ title, meta, children }) => {
   React.useEffect(() => {
     const previous = document.title;
-    document.title = `${title} – Element Wars | Nidora Software`;
+    document.title = `${title} – War of Elements | Nidora Software`;
     window.scrollTo({ top: 0 });
     return () => { document.title = previous; };
   }, [title]);

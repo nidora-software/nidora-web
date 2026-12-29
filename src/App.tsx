@@ -65,7 +65,7 @@ function HomePage() {
   );
 }
 
-/** Routes: the home page, the Element Wars legal pages, and a catch-all that sends unknown paths home. */
+/** Routes: the home page, the War of Elements legal pages, and a catch-all that sends unknown paths home. */
 function App() {
   return (
     <Suspense fallback={null}>

@@ -44,11 +44,11 @@ Build and test configuration lives in [vite.config.ts](vite.config.ts). Static a
 
 Pushing to `main` runs [.github/workflows/workflow.yml](.github/workflows/workflow.yml), which type-checks, lints, builds, and deploys `build/` to S3 with a CloudFront invalidation.
 
-## Legal pages for Element Wars
+## Legal pages for War of Elements
 
 `/woe/privacy` and `/woe/terms` are client-side routes (react-router) rendering
 `src/pages/legal/PrivacyPage.tsx` and `TermsPage.tsx`, the privacy policy and
-terms of use the Element Wars game and its store listings link to. Any other
+terms of use the War of Elements game and its store listings link to. Any other
 unknown path redirects to the home page.
 
 Direct requests to a route need the host to serve `index.html` for paths that
@@ -74,7 +74,7 @@ Trigger Email extension. Anonymous sign-in can be disabled in Authentication.
 
 ## app-ads.txt
 
-`public/app-ads.txt` authorises AdMob to sell ads for the Element Wars apps,
+`public/app-ads.txt` authorises AdMob to sell ads for the War of Elements apps,
 which name nidora.dev as their developer site in both stores. AdMob checks it
 at `https://nidora.dev/app-ads.txt`; add a line per network if ad mediation
 partners are added later.
