@@ -71,3 +71,10 @@ watched. That database is still open to anyone holding the old public config,
 so close it once: `firebase deploy --only firestore:rules` with the deny-all
 `firestore.rules` here (or paste it in the Firebase console), and uninstall the
 Trigger Email extension. Anonymous sign-in can be disabled in Authentication.
+
+## app-ads.txt
+
+`public/app-ads.txt` authorises AdMob to sell ads for the Element Wars apps,
+which name nidora.dev as their developer site in both stores. AdMob checks it
+at `https://nidora.dev/app-ads.txt`; add a line per network if ad mediation
+partners are added later.
