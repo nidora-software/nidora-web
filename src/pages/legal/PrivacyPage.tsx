@@ -5,7 +5,7 @@ const CONTACT = 'eren@nidora.dev';
 
 /** Privacy policy for the Element Wars game. Update the effective date whenever the text changes. */
 const PrivacyPage: React.FC = () => (
-  <LegalLayout title="Privacy Policy" meta="Element Wars, by Nidora Software · Effective 28 December 2026">
+  <LegalLayout title="Privacy Policy" meta="Element Wars, by Nidora Software · Effective 29 December 2026">
     <p>
       This policy explains what information the Element Wars mobile game ("the game", "we") handles, and why.
       The short version: the game has no accounts, your progress stays on your device, and the only data that
@@ -24,11 +24,11 @@ const PrivacyPage: React.FC = () => (
     <ul>
       <li>
         <strong>Google AdMob (advertising).</strong> Shows the banner, between-round and optional rewarded ads. AdMob
-        may receive your device's advertising identifier, IP address, device type and ad interaction data. The game
-        asks AdMob to treat every request as child-directed, which means ads are not personalised, the advertising
-        identifier is not used for profiling, and ads are limited to general-audience content. Where the law requires
-        it, a consent form is shown and your choice can be changed later from the game's menu under "Ad privacy
-        options". See <a href="https://policies.google.com/privacy">Google's privacy policy</a> and{' '}
+        may receive your device's advertising identifier, IP address, device type and ad interaction data. Where the law requires it (for example in the EU and UK), a consent form is shown before any ad, and ads
+        are personalised only if you agree; on iOS, the system also asks whether the app may track you, and
+        declining keeps ads non-personalised. You can change your choice later from the game's menu under "Ad
+        privacy options", and you can reset or limit the advertising identifier in your device settings. Ad
+        content is capped at a parental-guidance rating. See <a href="https://policies.google.com/privacy">Google's privacy policy</a> and{' '}
         <a href="https://support.google.com/admob/answer/6128543">how Google uses data from AdMob apps</a>.
       </li>
       <li>
@@ -55,11 +55,10 @@ const PrivacyPage: React.FC = () => (
 
     <h2>4. Children</h2>
     <p>
-      The game is suitable for a general audience, including children, and is built to be used without providing
-      personal information. Ads are requested as child-directed for every player, so no behavioural advertising or
-      ad profiling happens in the game. We do not knowingly collect personal information from anyone, including
-      children under 13 (or the age that applies where you live). If you believe a child has provided us personal
-      information, contact us and we will delete it.
+      The game is intended for players aged 13 and over and is not directed at children. We do not knowingly
+      collect personal information from children under 13 (or the age that applies where you live). If you
+      believe a child has used the game and that personal information was collected as a result, contact us
+      and we will have it deleted.
     </p>
 
     <h2>5. Data sharing and selling</h2>
